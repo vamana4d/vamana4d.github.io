@@ -8,7 +8,7 @@
     const go = root.querySelector('[data-go]'), btns = [...root.querySelectorAll('[data-move]')];
     const names = Object.fromEntries(btns.map(b => [b.dataset.move, b.textContent]));
     base.loop = false; base.muted = true; base.playsInline = true;
-    const N = 128, at = (f) => (f + 0.5) / C.fps;
+    const N = C.n || 128, K = C.k || 1, at = (f) => (f * K + 0.5) / C.fps;  // stops are source frames; the clip has K frames per source frame
     let next = 0, state = 'play', onScreen = false, raf = 0, cur = null;
     const paths = {};   // stop index -> {move: video}
     const prep = (i) => {
@@ -17,13 +17,13 @@
       C.moves.forEach((m) => {
         const v = document.createElement('video');
         v.className = 'pick-path'; v.muted = true; v.playsInline = true; v.preload = 'auto';
-        v.src = `${C.pre}${String(C.stops[i]).padStart(3, '0')}_${m}.mp4`;
+        v.src = `${C.pre}${String(C.stops[i]).padStart(3, '0')}_${m}.mp4${C.v ? '?v=' + C.v : ''}`;
         v.addEventListener('ended', () => { if (cur === v) endMove(); });
         stage.insertBefore(v, stage.querySelector('.pick-chip')); paths[i][m] = v;
       });
     };
     const marks = C.stops.map((s, i) => {
-      const d = document.createElement('i'); d.style.left = (s / (N - 1)) * 100 + '%'; d.title = `Stop ${i + 1}`;
+      const d = document.createElement('i'); d.style.left = (s * K / (N - 1)) * 100 + '%'; d.title = `Stop ${i + 1}`;
       d.addEventListener('click', () => jump(i)); bar.appendChild(d); return d;
     });
     const say = (t) => { status.textContent = t; };

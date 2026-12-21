@@ -98,9 +98,9 @@
         b.addEventListener('click', () => { cpb._set({ path: p.id }); setup(); });
         list.appendChild(b);
       });
-      const src = `assets/clips/${path.src}.mp4`;
+      const src = `assets/clips/${path.src}.mp4?v=1797881006`;
       if (!video.src.endsWith(src)) { video.classList.add('is-loading'); video.addEventListener('loadeddata', () => video.classList.remove('is-loading'), { once: true });
-        video.src = src; video.poster = `assets/posters/${path.src}.jpg`; video.dataset.fps = String(LAB.fps && LAB.fps[path.src] || 30);
+        video.src = src; video.poster = `assets/posters/${path.src}.jpg?v=1797881006`; video.dataset.fps = String(LAB.fps && LAB.fps[path.src] || 30);
         g._restart && setTimeout(g._restart, 40); }
       // bounds for the map
       const pts = scene.paths.flatMap(p => p.C).concat(scene.input);   // frame the cameras; the subject may sit outside the map
