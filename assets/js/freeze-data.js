@@ -111,5 +111,9 @@ window.FREEZE = {
 "ttr2_astaire_engine_ff": [[2.044, 7.007]],
 "ttr2_astaire_engine_ttr": [[2.044, 7.007]],
 "ttr2_guitarist_ff": [[3.16, 7.92]],
-"ttr2_guitarist_ttr": [[3.16, 7.92]]
+"ttr2_guitarist_ttr": [[3.16, 7.92]],
+"mov2_indian_senorita": [[2.543, 7.304]],
+"mov2_gangnam_stable": [[2.538, 7.031]],
+"mov2_meme_backpack_kid": [[2.895, 5.007]],
+"mov2_rrr_naatu_duo_freeze": [[2.152, 4.261]]
 };
