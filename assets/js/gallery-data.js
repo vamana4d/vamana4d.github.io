@@ -752,8 +752,8 @@ window.GALLERY = [
 "title": "Astaire, Bar",
 "set": "movie",
 "setLabel": "Movies",
-"ours": "assets/clips/mov2_ni_52_playfreeze.mp4?v=1797881410",
-"poster": "assets/posters/mov2_ni_52_playfreeze.jpg?v=1797881410",
+"ours": "assets/clips/mov2_ni_52_playfreeze.mp4?v=1797924521",
+"poster": "assets/posters/mov2_ni_52_playfreeze.jpg?v=1797924521",
 "inthumb": "assets/posters/gin_noniconic_52_playfreeze.jpg?v=1795511658",
 "placeholder": false,
 "inset": true
