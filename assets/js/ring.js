@@ -35,7 +35,8 @@
     dots.forEach((dt, j) => dt.setAttribute('aria-selected', j === i ? 'true' : 'false'));
     if (credit) credit.textContent = cards[i].dataset.credit;
     vids.forEach((v, j) => { if (j !== i && !v.paused) v.pause(); });
-    if (inView) vids[i].play().catch(() => {});
+    const v = vids[i]; if (!v.src) { v.preload = 'auto'; v.src = v.dataset.ringSrc; }
+    if (inView) v.play().catch(() => {});
   };
 
   const paint = () => {
@@ -123,11 +124,12 @@
   }, { passive: false });
 
   // ---- videos: every card gets its source up front (headers only), so a switch never waits; only the front plays
-  vids.forEach((v) => { v.preload = 'metadata'; v.src = v.dataset.src; });
+  // only the front film loads; the others show their poster and get their file when they turn to the front
+  vids.forEach((v) => { v.preload = 'none'; });
   new IntersectionObserver(([e]) => {
     inView = e.isIntersecting;
     const v = vids[active]; if (!v) return;
-    if (inView) v.play().catch(() => {}); else v.pause();
+    if (inView) { if (!v.src) v.src = v.dataset.ringSrc; v.play().catch(() => {}); } else v.pause();
   }, { threshold: 0.15 }).observe(stage);
 
   const layout = () => {
