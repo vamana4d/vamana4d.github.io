@@ -380,3 +380,10 @@ html { zoom: 0.9; }
 .hero-ring .hero-note { text-align: center; }
 @media (max-width: 600px) { .hero-ring { padding: 0 6px; } .ring-nav { margin-top: 18px; } }
 @media (prefers-reduced-motion: reduce) { .ring-dots button, .ring-btn { transition: none; } }
+
+/* hero: paper / data buttons, footnote */
+.hero-foot { margin: -18px auto 26px; font-size: 13px; color: #a8a8ae; }
+.hero-links { gap: 12px; }
+.btn-ghost.is-soon { opacity: .55; cursor: default; }
+.btn-ghost.is-soon:hover { border-color: #5a5a60; }
+.btn-ghost small { margin-left: 6px; font-size: 11px; color: #a8a8ae; }
