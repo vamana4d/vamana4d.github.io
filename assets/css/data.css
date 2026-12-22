@@ -268,3 +268,4 @@ button.drow { cursor: pointer; } button.drow:hover { background: var(--band); }
   .bib pre { padding-top: 54px; font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .mtile video, .ctile video { transition: none; } .motion .timeline:not(.seen) i { transform: none; opacity: 1; } }
+@media (max-width: 600px) { .dpage .lb-head { flex-wrap: wrap; row-gap: 2px; } .dpage .lb-pos { order: 3; flex-basis: 100%; } }

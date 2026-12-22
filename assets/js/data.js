@@ -13,7 +13,7 @@
   const group = (c) => c.subject === 'people' ? 'people' : c.subject === 'animal' ? 'animal' : 'other';
   const mvBin = (c) => c.movers === 1 ? '1' : c.movers <= 3 ? '2-3' : '4+';
   const box = () => window.VAMANA && window.VAMANA.openBox;
-  const item = (c) => ({ title: `${c.E} · ${c.name}`, setLabel: c.scene, ours: c.ours, inthumb: c.inthumb, inset: true, _c: c });
+  const item = (c) => ({ title: `${c.E} · ${c.name}`, setLabel: c.scene, ours: c.src, _c: c });   // the original clip, not our render
 
   /* ---------- shared filter state ---------- */
   const F = { io: 'all', subj: 'all', mv: 'all' };
@@ -38,7 +38,7 @@
   const hoverPlay = (tile, c, media) => {
     let v = null;
     const on = () => {
-      if (!v) { v = h('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = c.ours; media.appendChild(v);
+      if (!v) { v = h('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = c.src; media.appendChild(v);
         v.addEventListener('playing', () => v.classList.add('on')); }
       v.play().catch(() => {}); if (v.readyState > 2) v.classList.add('on');
     };
@@ -64,7 +64,7 @@
         const tiles = $$('.mtile', mos).filter(t => t.offsetParent && !t.querySelector('video'));
         if (live < maxLive() && tiles.length) {
           const t = tiles[Math.floor(Math.random() * tiles.length)], c = D[[...mos.children].indexOf(t)];
-          const v = h('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = c.ours; t.appendChild(v); live++;
+          const v = h('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = c.src; t.appendChild(v); live++;
           v.addEventListener('playing', () => v.classList.add('on'), { once: true });
           v.play().catch(() => {});
           setTimeout(() => { v.classList.remove('on'); setTimeout(() => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); live--; }, 950); }, 6500 + Math.random() * 2500);
@@ -96,7 +96,7 @@
       $('.ss-stats', side).innerHTML = statsHTML(c).split('<div>').slice(0, 5).join('<div>'); $('.ss-lic', side).innerHTML = licHTML(c);
       side.classList.remove('swap');
     }, reduce ? 0 : 140);
-    v.poster = c.poster; v.dataset.src = c.ours; v.src = c.ours; v.play().catch(() => {});
+    v.poster = c.poster; v.dataset.src = c.src; v.src = c.src; v.play().catch(() => {});
   };
 
   // lightbox: add a stats panel under the video, kept in step with prev / next

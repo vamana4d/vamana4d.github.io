@@ -18,9 +18,8 @@ window.E4D = [
 "author": "Flattrackers and Caferacers Parts and bikebuilds",
 "title": "VIDEO TEST RIDE HARLEY 45 FLATHEAD ,TRACKER TYRES FITTED HD 45.",
 "url": "https://www.flickr.com/photos/redmaxspeedshop/18527488938/",
-"ours": "../assets/clips/gal2_e4d_new04_18527488938.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new04_18527488938.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new04_18527488938.jpg?v=1795511612"
+"src": "../assets/clips/e4d_src_new_04_18527488938.mp4",
+"poster": "../assets/posters/e4d_src_new_04_18527488938.jpg"
 },
 {
 "E": "E02",
@@ -40,9 +39,8 @@ window.E4D = [
 "author": "Andres Dvoinos",
 "title": "MVI_6452",
 "url": "https://www.flickr.com/photos/144898858@N07/44894815644/",
-"ours": "../assets/clips/gal2_e4d_new08_44894815644.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new08_44894815644.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new08_44894815644.jpg?v=1795511612"
+"src": "../assets/clips/e4d_src_new_08_44894815644.mp4",
+"poster": "../assets/posters/e4d_src_new_08_44894815644.jpg"
 },
 {
 "E": "E03",
@@ -62,9 +60,8 @@ window.E4D = [
 "author": "Bureau of Land Management - Utah",
 "title": "Three Peaks RC B-Roll 1",
 "url": "https://www.flickr.com/photos/blmutah/53689755194/",
-"ours": "../assets/clips/gal2_e4d_new11_53689755194.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new11_53689755194.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new11_53689755194.jpg?v=1795511612"
+"src": "../assets/clips/e4d_src_new_11_53689755194.mp4",
+"poster": "../assets/posters/e4d_src_new_11_53689755194.jpg"
 },
 {
 "E": "E04",
@@ -84,9 +81,8 @@ window.E4D = [
 "author": "antonio",
 "title": "Quanto è veloce il mio longboard?",
 "url": "https://www.flickr.com/photos/marantoni1950/54913792986/",
-"ours": "../assets/clips/gal2_e4d_new13_54913792986c.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new13_54913792986c.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new13_54913792986c.jpg?v=1795511612"
+"src": "../assets/clips/e4d_src_new_13_54913792986c.mp4",
+"poster": "../assets/posters/e4d_src_new_13_54913792986c.jpg"
 },
 {
 "E": "E05",
@@ -106,9 +102,8 @@ window.E4D = [
 "author": "Zheng Gao",
 "title": "Extremely Scary Pendulum Ride",
 "url": "https://www.flickr.com/photos/149680503@N06/54748991277/",
-"ours": "../assets/clips/gal2_e4d_new15_54748991277b.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new15_54748991277b.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new15_54748991277b.jpg?v=1795511613"
+"src": "../assets/clips/e4d_src_new_15_54748991277b.mp4",
+"poster": "../assets/posters/e4d_src_new_15_54748991277b.jpg"
 },
 {
 "E": "E06",
@@ -128,9 +123,8 @@ window.E4D = [
 "author": "Sarah Stierch",
 "title": "Gyn making margaritas",
 "url": "https://www.flickr.com/photos/sarahvain/52760882106/",
-"ours": "../assets/clips/gal2_e4d_new16_52760882106.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new16_52760882106.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new16_52760882106.jpg?v=1795511613"
+"src": "../assets/clips/e4d_src_new_16_52760882106.mp4",
+"poster": "../assets/posters/e4d_src_new_16_52760882106.jpg"
 },
 {
 "E": "E07",
@@ -150,9 +144,8 @@ window.E4D = [
 "author": "Bernard DUPONT",
 "title": "Southern Giraffes (Giraffa giraffa) ... (Video JC PLE)",
 "url": "https://www.flickr.com/photos/berniedup/52917806758/",
-"ours": "../assets/clips/gal2_e4d_new18_52917806758.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new18_52917806758.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new18_52917806758.jpg?v=1795511614"
+"src": "../assets/clips/e4d_src_new_18_52917806758.mp4",
+"poster": "../assets/posters/e4d_src_new_18_52917806758.jpg"
 },
 {
 "E": "E08",
@@ -172,9 +165,8 @@ window.E4D = [
 "author": "tjabeljan",
 "title": "TokyoMiraikan019",
 "url": "https://www.flickr.com/photos/jankruithof/15957155972/",
-"ours": "../assets/clips/gal2_e4d_new19_15957155972.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new19_15957155972.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new19_15957155972.jpg?v=1795511614"
+"src": "../assets/clips/e4d_src_new_19_15957155972.mp4",
+"poster": "../assets/posters/e4d_src_new_19_15957155972.jpg"
 },
 {
 "E": "E09",
@@ -194,9 +186,8 @@ window.E4D = [
 "author": "tjabeljan",
 "title": "TokyoMiraikan022",
 "url": "https://www.flickr.com/photos/jankruithof/15957164452/",
-"ours": "../assets/clips/gal2_e4d_new20_15957164452.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new20_15957164452.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new20_15957164452.jpg?v=1795511615"
+"src": "../assets/clips/e4d_src_new_20_15957164452.mp4",
+"poster": "../assets/posters/e4d_src_new_20_15957164452.jpg"
 },
 {
 "E": "E10",
@@ -216,9 +207,8 @@ window.E4D = [
 "author": "WabbitWanderer",
 "title": "In the woods",
 "url": "https://www.flickr.com/photos/44251652@N08/21405102435/",
-"ours": "../assets/clips/gal2_e4d_new14_21405102435.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new14_21405102435.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new14_21405102435.jpg?v=1795511615"
+"src": "../assets/clips/e4d_src_new_14_21405102435.mp4",
+"poster": "../assets/posters/e4d_src_new_14_21405102435.jpg"
 },
 {
 "E": "E11",
@@ -238,9 +228,8 @@ window.E4D = [
 "author": "John",
 "title": "ben returning on motor bike with Colin-4",
 "url": "https://www.flickr.com/photos/shebalso/40271694644/",
-"ours": "../assets/clips/gal2_e4d_new24_40271694644.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new24_40271694644.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new24_40271694644.jpg?v=1795511615"
+"src": "../assets/clips/e4d_src_new_24_40271694644.mp4",
+"poster": "../assets/posters/e4d_src_new_24_40271694644.jpg"
 },
 {
 "E": "E12",
@@ -260,9 +249,8 @@ window.E4D = [
 "author": "Jeremy Thompson",
 "title": "Go-Karts Plus",
 "url": "https://www.flickr.com/photos/rollercoasterphilosophy/53008653929/",
-"ours": "../assets/clips/gal2_e4d_new25_53008653929.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new25_53008653929.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new25_53008653929.jpg?v=1795511616"
+"src": "../assets/clips/e4d_src_new_25_53008653929.mp4",
+"poster": "../assets/posters/e4d_src_new_25_53008653929.jpg"
 },
 {
 "E": "E13",
@@ -282,9 +270,8 @@ window.E4D = [
 "author": "Karen",
 "title": "Bottom Skating!",
 "url": "https://www.flickr.com/photos/cornerhouse/15798965604/",
-"ours": "../assets/clips/gal2_e4d_new26_15798965604.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new26_15798965604.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new26_15798965604.jpg?v=1795511616"
+"src": "../assets/clips/e4d_src_new_26_15798965604.mp4",
+"poster": "../assets/posters/e4d_src_new_26_15798965604.jpg"
 },
 {
 "E": "E14",
@@ -304,9 +291,8 @@ window.E4D = [
 "author": "brando",
 "title": "baby",
 "url": "https://www.flickr.com/photos/bpprice/45583810084/",
-"ours": "../assets/clips/gal2_e4d_new33_45583810084.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new33_45583810084.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new33_45583810084.jpg?v=1795511617"
+"src": "../assets/clips/e4d_src_new_33_45583810084.mp4",
+"poster": "../assets/posters/e4d_src_new_33_45583810084.jpg"
 },
 {
 "E": "E15",
@@ -326,9 +312,8 @@ window.E4D = [
 "author": "Seattle Parks and Recreation",
 "title": "Big Day of Play 2019",
 "url": "https://www.flickr.com/photos/seattleparks/48788437383/",
-"ours": "../assets/clips/gal2_e4d_new35_48788437383.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_new35_48788437383.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_new35_48788437383.jpg?v=1795511617"
+"src": "../assets/clips/e4d_src_new_35_48788437383.mp4",
+"poster": "../assets/posters/e4d_src_new_35_48788437383.jpg"
 },
 {
 "E": "E16",
@@ -348,9 +333,8 @@ window.E4D = [
 "author": "World Central Kitchen",
 "title": "José Andrés meets with WCK team members at Deir al-Balah Kitchen",
 "url": "https://www.flickr.com/photos/wckitchen/54720623351/",
-"ours": "../assets/clips/gal2_e4d_old01_54720623351.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old01_54720623351.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old01_54720623351.jpg?v=1795511617"
+"src": "../assets/clips/e4d_src_old_01_54720623351.mp4",
+"poster": "../assets/posters/e4d_src_old_01_54720623351.jpg"
 },
 {
 "E": "E17",
@@ -370,9 +354,8 @@ window.E4D = [
 "author": "Nick Webb",
 "title": "Yoga room / Velodrome",
 "url": "https://www.flickr.com/photos/nickwebb/14038439123/",
-"ours": "../assets/clips/gal2_e4d_old04_14038439123.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old04_14038439123.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old04_14038439123.jpg?v=1795511618"
+"src": "../assets/clips/e4d_src_old_04_14038439123.mp4",
+"poster": "../assets/posters/e4d_src_old_04_14038439123.jpg"
 },
 {
 "E": "E18",
@@ -392,9 +375,8 @@ window.E4D = [
 "author": "Seclusive Nature",
 "title": "Saturday Morning Play",
 "url": "https://www.flickr.com/photos/seclusivenature/39768016202/",
-"ours": "../assets/clips/gal2_e4d_old11_39768016202.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old11_39768016202.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old11_39768016202.jpg?v=1795511619"
+"src": "../assets/clips/e4d_src_old_11_39768016202.mp4",
+"poster": "../assets/posters/e4d_src_old_11_39768016202.jpg"
 },
 {
 "E": "E19",
@@ -414,9 +396,8 @@ window.E4D = [
 "author": "Tim McCune",
 "title": "Smart basketball",
 "url": "https://www.flickr.com/photos/timmccune/52957530752/",
-"ours": "../assets/clips/gal2_e4d_old21_52957530752.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old21_52957530752.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old21_52957530752.jpg?v=1795511619"
+"src": "../assets/clips/e4d_src_old_21_52957530752.mp4",
+"poster": "../assets/posters/e4d_src_old_21_52957530752.jpg"
 },
 {
 "E": "E20",
@@ -436,9 +417,8 @@ window.E4D = [
 "author": "FunGi_ (Trading)",
 "title": "Backyard Session",
 "url": "https://www.flickr.com/photos/v-neck/7666938646/",
-"ours": "../assets/clips/gal2_e4d_old23_7666938646.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old23_7666938646.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old23_7666938646.jpg?v=1795511619"
+"src": "../assets/clips/e4d_src_old_23_7666938646.mp4",
+"poster": "../assets/posters/e4d_src_old_23_7666938646.jpg"
 },
 {
 "E": "E21",
@@ -458,9 +438,8 @@ window.E4D = [
 "author": "Jim Champion",
 "title": "That's not the way to the park",
 "url": "https://www.flickr.com/photos/treehouse1977/5671763903/",
-"ours": "../assets/clips/gal2_e4d_old24_5671763903.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old24_5671763903.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old24_5671763903.jpg?v=1795511620"
+"src": "../assets/clips/e4d_src_old_24_5671763903.mp4",
+"poster": "../assets/posters/e4d_src_old_24_5671763903.jpg"
 },
 {
 "E": "E22",
@@ -480,9 +459,8 @@ window.E4D = [
 "author": "Dushan Hanuska",
 "title": "Horse jump",
 "url": "https://www.flickr.com/photos/hanuska/26209586795/",
-"ours": "../assets/clips/gal2_e4d_old32_26209586795.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old32_26209586795.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old32_26209586795.jpg?v=1795511620"
+"src": "../assets/clips/e4d_src_old_32_26209586795.mp4",
+"poster": "../assets/posters/e4d_src_old_32_26209586795.jpg"
 },
 {
 "E": "E23",
@@ -502,9 +480,8 @@ window.E4D = [
 "author": "Don Owens",
 "title": "Kids -- baby goats at 2wks",
 "url": "https://www.flickr.com/photos/regexman/12420488225/",
-"ours": "../assets/clips/gal2_e4d_old35_12420488225.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old35_12420488225.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old35_12420488225.jpg?v=1795511621"
+"src": "../assets/clips/e4d_src_old_35_12420488225.mp4",
+"poster": "../assets/posters/e4d_src_old_35_12420488225.jpg"
 },
 {
 "E": "E24",
@@ -524,9 +501,8 @@ window.E4D = [
 "author": "Seclusive Nature",
 "title": "Slo Mo Campfire",
 "url": "https://www.flickr.com/photos/seclusivenature/28835728903/",
-"ours": "../assets/clips/gal2_e4d_old38_28835728903.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old38_28835728903.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old38_28835728903.jpg?v=1795511621"
+"src": "../assets/clips/e4d_src_old_38_28835728903.mp4",
+"poster": "../assets/posters/e4d_src_old_38_28835728903.jpg"
 },
 {
 "E": "E25",
@@ -546,9 +522,8 @@ window.E4D = [
 "author": "chester902",
 "title": "Teddy bears and Connor Hall both get tossed in the Teddy Toss game",
 "url": "https://www.flickr.com/photos/74039487@N02/52539987867/",
-"ours": "../assets/clips/gal2_e4d_old40_52539987867.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old40_52539987867.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old40_52539987867.jpg?v=1795511621"
+"src": "../assets/clips/e4d_src_old_40_52539987867.mp4",
+"poster": "../assets/posters/e4d_src_old_40_52539987867.jpg"
 },
 {
 "E": "E26",
@@ -568,9 +543,8 @@ window.E4D = [
 "author": "Flattrackers and Caferacers Parts and bikebuilds",
 "title": "GLENN'S STREETRACKER VIDEO",
 "url": "https://www.flickr.com/photos/redmaxspeedshop/9636221089/",
-"ours": "../assets/clips/gal2_e4d_old46_9636221089.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old46_9636221089.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old46_9636221089.jpg?v=1795511622"
+"src": "../assets/clips/e4d_src_old_46_9636221089.mp4",
+"poster": "../assets/posters/e4d_src_old_46_9636221089.jpg"
 },
 {
 "E": "E27",
@@ -590,9 +564,8 @@ window.E4D = [
 "author": "Selena N. B. H.",
 "title": "Monster Trucks",
 "url": "https://www.flickr.com/photos/moonlightbulb/8025424713/",
-"ours": "../assets/clips/gal2_e4d_old50_8025424713.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old50_8025424713.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old50_8025424713.jpg?v=1795511622"
+"src": "../assets/clips/e4d_src_old_50_8025424713.mp4",
+"poster": "../assets/posters/e4d_src_old_50_8025424713.jpg"
 },
 {
 "E": "E28",
@@ -612,9 +585,8 @@ window.E4D = [
 "author": "Warren R.M. Stuart",
 "title": "QingFeng Skatepark",
 "url": "https://www.flickr.com/photos/wza/48724929823/",
-"ours": "../assets/clips/gal2_e4d_old55_48724929823.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old55_48724929823.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old55_48724929823.jpg?v=1795511623"
+"src": "../assets/clips/e4d_src_old_55_48724929823.mp4",
+"poster": "../assets/posters/e4d_src_old_55_48724929823.jpg"
 },
 {
 "E": "E29",
@@ -634,9 +606,8 @@ window.E4D = [
 "author": "Kevin Krejci",
 "title": "Rock Steady Boxing",
 "url": "https://www.flickr.com/photos/kevinkrejci/14784663733/",
-"ours": "../assets/clips/gal2_e4d_old57_14784663733.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old57_14784663733.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old57_14784663733.jpg?v=1795511623"
+"src": "../assets/clips/e4d_src_old_57_14784663733.mp4",
+"poster": "../assets/posters/e4d_src_old_57_14784663733.jpg"
 },
 {
 "E": "E30",
@@ -656,8 +627,7 @@ window.E4D = [
 "author": "John",
 "title": "Majelen playing Guitar in Brisbane Queen St Mall-3",
 "url": "https://www.flickr.com/photos/shebalso/50361809448/",
-"ours": "../assets/clips/gal2_e4d_old60_50361809448.mp4?v=1797881410",
-"poster": "../assets/posters/gal2_e4d_old60_50361809448.jpg?v=1797881410",
-"inthumb": "../assets/posters/gin_e4d_old60_50361809448.jpg?v=1795511623"
+"src": "../assets/clips/e4d_src_old_60_50361809448.mp4",
+"poster": "../assets/posters/e4d_src_old_60_50361809448.jpg"
 }
 ];
