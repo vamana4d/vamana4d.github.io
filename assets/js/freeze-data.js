@@ -68,7 +68,6 @@ window.FREEZE = {
 "gal2_wild_44_playfreeze": [[2.367, 7.9], [9.317, 14.8]],
 "gal2_wild_48_playfreeze": [[3.777, 8.352]],
 "hero_ttr_barbie": [[2.546, 6.79], [9.771, 11.882]],
-"hero_ttr_moderntimes": [[2.543, 7.304], [9.196, 11.304]],
 "mov2_07_playfreeze": [[2.546, 6.79], [9.771, 11.882]],
 "mov2_109_playfreeze": [[1.617, 5.35], [7.517, 11.25]],
 "mov2_15_playfreeze": [[2.546, 7.312]],
