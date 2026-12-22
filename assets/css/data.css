@@ -269,3 +269,7 @@ button.drow { cursor: pointer; } button.drow:hover { background: var(--band); }
 }
 @media (prefers-reduced-motion: reduce) { .mtile video, .ctile video { transition: none; } .motion .timeline:not(.seen) i { transform: none; opacity: 1; } }
 @media (max-width: 600px) { .dpage .lb-head { flex-wrap: wrap; row-gap: 2px; } .dpage .lb-pos { order: 3; flex-basis: 100%; } }
+/* hero buttons: bigger (user 12-22) */
+.dh-links { gap: 16px; }
+.dh-links .btn-soft { font-size: 18px; font-weight: 500; padding: 12px 28px; gap: 10px; }
+.dh-links .btn-soft svg { width: 19px; height: 19px; }

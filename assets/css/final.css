@@ -415,5 +415,5 @@ html { zoom: 0.9; }
 .fz-badge svg { width: 1.3em; height: 1.3em; stroke: #cfeaff; stroke-width: 1.8; }
 /* Paper / Data buttons: a bit bigger (user 12-22) */
 .hero-links { gap: 16px; }
-.hero-links .btn-ghost { font-size: 16.5px; padding: 12px 26px; gap: 10px; }
-.hero-links .btn-ghost svg { width: 18px; height: 18px; }
+.hero-links .btn-ghost { font-size: 19px; font-weight: 500; padding: 13px 30px; gap: 11px; }
+.hero-links .btn-ghost svg { width: 20px; height: 20px; }
