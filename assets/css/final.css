@@ -391,3 +391,5 @@ html { zoom: 0.9; }
 /* hero ring caption: large and legible */
 .hero-ring .ring-note { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.5; color: #e6e6ea; max-width: 900px; margin: 18px auto 0; padding: 0 12px; }
 .hero-ring .ring-note [data-ring-credit] { color: #fff; font-weight: 500; }
+
+.hero-show.hero-ring { margin-top: 22px; }

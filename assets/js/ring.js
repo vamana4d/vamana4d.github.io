@@ -139,7 +139,7 @@
     const sw = stage.clientWidth || W, sSide = 0.26 + 0.74 * ((Math.cos(step * Math.PI / 180) + 1) / 2) ** 3;
     const fit = (sw / 2 - sSide * W / 2) / Math.sin(step * Math.PI / 180);
     R = sw > 1.5 * W ? fit : W * 0.86;
-    stage.style.height = `${Math.round(W * 1.12)}px`;
+    stage.style.height = `${Math.round(W * 1.01)}px`;   // back films peak at the front film's top edge
     paint();
   };
   new ResizeObserver(layout).observe(stage);
