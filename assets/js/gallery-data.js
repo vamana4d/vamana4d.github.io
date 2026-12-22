@@ -616,17 +616,6 @@ window.GALLERY = [
 "inset": true
 },
 {
-"id": "m100_sA02_barbie",
-"title": "Barbie, Dance",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_m100_sA02_barbie.mp4?v=1797881410",
-"poster": "assets/posters/mov2_m100_sA02_barbie.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_m100_sA02_barbie.jpg?v=1795511665",
-"placeholder": false,
-"inset": true
-},
-{
 "id": "79_playfreeze",
 "title": "Dirty Dancing, Finale",
 "set": "movie",
