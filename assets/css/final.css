@@ -393,3 +393,17 @@ html { zoom: 0.9; }
 .hero-ring .ring-note [data-ring-credit] { color: #fff; font-weight: 500; }
 
 .hero-show.hero-ring { margin-top: 22px; }
+
+/* Time-freeze badge (freeze.js): soft pill at the top right of a video while time is frozen */
+.fz-host { position: relative; }
+.fz-badge { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: .4em; padding: .38em .78em .38em .58em; border-radius: 999px;
+  font-family: var(--font, system-ui, sans-serif); font-size: var(--fz, 13px); font-weight: 500; line-height: 1; letter-spacing: .015em; white-space: nowrap; color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .25); background: rgba(14, 18, 26, .38); -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 2px 10px rgba(0, 0, 0, .18); pointer-events: none; user-select: none;
+  opacity: 0; transform: translateY(-3px); transition: opacity 250ms ease, transform 250ms ease; }
+.fz-badge.on { opacity: 1; transform: none; }
+.fz-badge svg { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.fz-badge.fz-mini { padding: .4em; }
+.fz-badge.fz-mini span { display: none; }
+.ring-card:not(.is-front) .fz-badge { display: none; }   /* in the hero ring only the front film tells its time */
+@media (prefers-reduced-motion: reduce) { .fz-badge { transition: none; transform: none; } }
