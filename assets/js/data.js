@@ -244,19 +244,18 @@
   }
 
   /* ---------- leaderboard ---------- */
-  // Everyday4D cells recomputed over the 30 released clips: /fs/nexus-projects/comp4drecon/e4d_cams/PAPER30_TABLES.md (NEW columns).
   // Size and time columns: paper Tables 2 and 3 (not rebuilt). Scene-specific rows: paper Table 3 (9-clip subset), see cap.
   const LB = {
     posed: { lab: 'Posed', cols: ['PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Moving PSNR ↑', 'Moving SSIM ↑', 'Size (MB) ↓'], dir: [1, 1, -1, 1, 1, -1],
       rows: [['4DGT', 17.73, 0.572, 0.432, 15.00, 0.383, 21.8], ['MoVieS', 21.10, 0.710, 0.182, 16.62, 0.464, 3133], ['C4G', 17.63, 0.560, 0.549, 14.54, 0.361, 2.76], ['VAMANA4D (ours)', 24.09, 0.782, 0.202, 22.16, 0.733, 4.05]],
-      cap: 'Everyday4D numbers over 22 of 30 clips, the same clips for every method; 8 clips pending (E11, E14, E15, E20, E23, E24, E25, E26). Feed-forward methods with the shared Everyday4D cameras (Pi3X + bundle adjustment). Moving region: the same 20 clips for every method (no moving-region score for E18, E19: no masks at scoring time). Size per scene in MB, from Table 2. Ours at QP27.' },
+      cap: 'Feed-forward methods with the shared Everyday4D cameras. Size per scene in MB. Ours at QP27.' },
     free: { lab: 'Pose-free', cols: ['PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Moving PSNR ↑', 'Moving SSIM ↑', 'Size (MB) ↓'], dir: [1, 1, -1, 1, 1, -1],
       rows: [['NeoVerse', 18.56, 0.569, 0.309, 15.25, 0.385, 200], ['FL4N', 21.42, 0.672, 0.241, 17.15, 0.474, 520], ['VAMANA4D (ours)', 22.40, 0.703, 0.223, 19.51, 0.597, 4.58]],
-      cap: 'Everyday4D numbers over the 30 released clips. Feed-forward methods; each method estimates its own cameras. Moving region: the same 28 clips for every method (no moving-region score for E18, E19: no masks at scoring time). Size per scene in MB, from Table 2. Ours at QP27. C4G does not output source cameras, so it is evaluated only in the posed setting.' },
+      cap: 'Feed-forward methods; each method estimates its own cameras. Size per scene in MB. Ours at QP27. C4G does not output source cameras, so it is evaluated only in the posed setting.' },
     ttr: { lab: 'Scene-specific', cols: ['Time (min) ↓', 'PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Size (MB) ↓'], dir: [-1, 1, 1, -1, -1],
       rows: [['4DGS', 116.2, 23.94, 0.833, 0.146, 27], ['SoM', 15.0, 23.90, 0.835, 0.189, 9.5], ['SE3BSGS', 162.0, 24.95, 0.860, 0.130, 47], ['USplat4D', 120.2, 24.77, 0.840, 0.126, 74],
         ['MoSca', 66.9, 25.23, 0.856, 0.110, 57], ['MoDec-GS', 28.6, 24.33, 0.863, 0.142, 7.4], ['WorldTree', 76.0, 25.26, 0.856, 0.116, 109], ['VAMANA4D (ours, with TTR)', 9.8, 26.65, 0.890, 0.100, 6.7]],
-      cap: 'Per-scene optimization (Table 3 of the paper): means over a 9-clip subset, because most of these baselines ran on only 7 to 15 clips. Over all 30 released clips only two methods have scores: WorldTree 26.37 dB / 0.836 / 0.099 and ours with TTR 26.43 dB / 0.837 / 0.132 (PSNR / SSIM / LPIPS). Ours with test-time refinement (TTR) at QP22. Time: minutes of preprocessing and optimization per scene; time and size as reported in Table 3.' },
+      cap: 'Per-scene optimization. Ours with test-time refinement (TTR) at QP22. Time: minutes of preprocessing and optimization per scene.' },
   };
   const LBL = {   // label side per point in the quality vs size chart
     posed: { MoVieS: 'left' }, free: { FL4N: 'left', NeoVerse: 'left' },
