@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday4D: a benchmark of casual videos for 4D reconstruction</title>
+<meta name="description" content="Everyday4D: 30 openly licensed casual videos with large camera motion and moving people, animals and vehicles, for evaluating 4D reconstruction in the wild. From VAMANA4D.">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/final.css?v=fz1">
+<link rel="stylesheet" href="../assets/css/motion.css">
+<link rel="stylesheet" href="../assets/css/data.css?v=d1">
+</head>
+<body class="dpage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6zM13 3.5V9h5.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6zM15 6v12l6-6z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 3h11v13h-2V5H8zM4 7h11v14H4z"/></symbol>
+</svg>
+
+<header class="bar on-light" data-bar>
+  <nav data-nav aria-label="Sections">
+    <a class="bar-back" href="../"><svg aria-hidden="true"><use href="#i-back"/></svg><span>V<span class="sc">AMANA</span>4D</span></a>
+    <a href="#why">Why</a>
+    <a href="#stats">Statistics</a>
+    <a href="#clips">Clips</a>
+    <a href="#protocol">Protocol</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#comparisons">Comparisons</a>
+    <a href="#licenses">Licenses</a>
+    <a href="#cite">Citation</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="dhero">
+  <div class="wrap">
+    <p class="dh-over">A benchmark from V<span class="sc">AMANA</span>4D</p>
+    <h1>Everyday4D</h1>
+    <p class="dh-sub">Thirty casual videos with a moving camera and moving people, animals and vehicles, to test 4D reconstruction on the videos people really film.</p>
+    <div class="dh-links">
+      <a class="btn-soft" href="../paper.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Paper</a>
+      <span class="btn-soft is-soon" aria-disabled="true" title="Coming soon"><svg><use href="#i-down"/></svg>Download<small>coming soon</small></span>
+      <a class="btn-soft" href="../"><svg><use href="#i-back"/></svg>Project page</a>
+    </div>
+    <dl class="kpis">
+      <div><dt>clips</dt><dd>30</dd><span>19 outdoor, 11 indoor</span></div>
+      <div><dt>held-out frames</dt><dd>930</dd><span>31 per clip, at 518 × 518</span></div>
+      <div><dt>median camera rotation</dt><dd>23.3°</dd><span>up to 151.5°</span></div>
+      <div><dt>clips with 2+ movers</dt><dd>11</dd><span>up to 10 movers</span></div>
+      <div><dt>open licenses</dt><dd>30 / 30</dd><span>CC BY, CC BY-SA, CC0, PDM</span></div>
+    </dl>
+  </div>
+  <div class="mosaic" data-mosaic aria-label="All 30 Everyday4D clips. Click one to open it."></div>
+  <p class="dh-note">Each tile is our reconstruction seen from a new viewpoint, with the input video in the top-left corner. Click a tile to open it.</p>
+</section>
+
+<section class="sec" id="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <h2 id="h-why">Why Everyday4D</h2>
+    <p class="lede">The standard dynamic benchmarks have few scenes and little camera motion, and the input camera of NVIDIA does not move. Casual videos are different: the camera turns and walks, and the subjects run, ride and jump. Everyday4D measures 4D reconstruction on exactly these videos.</p>
+    <div class="block why-cards">
+      <article><b>The camera moves</b><p>Median rotation 23.3°, up to 151.5°. 24 of 30 clips rotate by at least 10° or move by at least 0.10 scene depths. The other 6 keep a nearly static camera for their subject motion.</p></article>
+      <article><b>The subjects move</b><p>Subjects move at a median of 72.1 px/s and cover a median of 11.0 % of the frame. 11 clips have two or more movers, up to a basketball game with 10.</p></article>
+      <article><b>Everyday places</b><p>Streets, parks, a savanna, a museum, a gym, a living room. People, animals, vehicles, rides and fire, in 19 outdoor and 11 indoor scenes.</p></article>
+      <article><b>Open and unseen</b><p>Every clip is on Flickr under an open license, checked on its source page. Everyday4D is not used for training.</p></article>
+    </div>
+    <h3>Everyday4D next to the benchmarks we also use</h3>
+    <p class="lede">Evaluation setup per dataset, as in the paper (Table 18 and Sec. B).</p>
+    <div class="block tbl-wrap">
+      <table class="dtable cmp-tbl">
+        <thead><tr><th>Dataset</th><th>Scenes</th><th>Content</th><th>Input camera</th><th>Targets per scene</th><th>Total targets</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>DyCheck</td><td>6</td><td>apple, block, paper-windmill, space-out, spin, teddy</td><td>little camera motion</td><td>32 views of cameras 1, 2 at input times</td><td>192</td><td class="nw">504 × 504</td></tr>
+          <tr><td>NVIDIA</td><td>7</td><td>Balloon1, Balloon2, Jumping, Playground, Skating, Truck, Umbrella</td><td>static</td><td>96 views of cameras 1, 2, 3 at input times</td><td>672</td><td class="nw">504 × 504</td></tr>
+          <tr><td>TUM fr3</td><td>8</td><td>sitting and walking sequences</td><td>little camera motion</td><td>31 in-between frames, same camera</td><td>248</td><td class="nw">504 × 504</td></tr>
+          <tr class="ours"><td>Everyday4D</td><td>30</td><td>people, animals, vehicles, machines, fire; 19 outdoor, 11 indoor</td><td>median rotation 23.3°, up to 151.5°</td><td>31 in-between frames, same camera</td><td>930</td><td class="nw">518 × 518</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">All datasets use 32 input frames: every other frame of a 63-frame window at 30 fps. Camera motion of DyCheck, NVIDIA and TUM is described in Sec. B.1 of the paper.</p>
+  </div>
+</section>
+
+<section class="sec" id="stats" aria-labelledby="h-stats">
+  <div class="wrap">
+    <h2 id="h-stats">Statistics</h2>
+    <p class="lede">Every clip, placed by how much its camera moves and how fast its subjects move. Hover a dot to play the clip. Use the filters, or click a bar below to filter.</p>
+    <div class="block">
+      <div class="filters" data-filters></div>
+      <div class="scat-wrap">
+        <div class="scat-main">
+          <div class="axis-pick">
+            <span class="clab">Horizontal</span><div class="tabs small" role="tablist" aria-label="Horizontal axis" data-ax="x"></div>
+            <span class="clab">Vertical</span><div class="tabs small" role="tablist" aria-label="Vertical axis" data-ax="y"></div>
+          </div>
+          <div class="scat" data-scat><div class="scat-plot" data-plot></div><div class="scat-ylab" data-ylab></div><div class="scat-xlab" data-xlab></div></div>
+          <div class="legend" data-legend></div>
+        </div>
+        <aside class="scat-side" data-side aria-live="polite">
+          <div class="ss-media"><video muted loop playsinline preload="none" data-autoplay="off" width="640" height="640"></video></div>
+          <p class="ss-title"></p><p class="ss-scene"></p>
+          <dl class="ss-stats"></dl>
+          <p class="ss-lic"></p>
+        </aside>
+      </div>
+    </div>
+    <h3>Distributions</h3>
+    <p class="lede">Blue bars count the clips that match the filters; the grey bar behind is all 30.</p>
+    <div class="block dists" data-dists></div>
+    <p class="cap">Statistics from Table 15 of the paper. Camera rotation and translation use our Pi3X cameras, because Everyday4D has no ground-truth poses. Translation is in units of the median scene depth. Subject speed is the median motion of tracked subject points between consecutive input frames at 518 × 518, and it includes the image motion caused by the camera. Movers are counted by eye.</p>
+  </div>
+</section>
+
+<section class="sec" id="clips" aria-labelledby="h-clips">
+  <div class="wrap">
+    <h2 id="h-clips">Browse all clips</h2>
+    <p class="lede">Hover to play, click to open the clip with its statistics and its license. The filters are the same as in Statistics.</p>
+    <div class="block">
+      <div class="filters" data-filters></div>
+      <div class="grid-head"><span class="gcount" data-gcount></span><span class="clab">Sort</span><div class="tabs small" role="tablist" aria-label="Sort clips" data-sort></div></div>
+      <div class="cgrid" data-cgrid></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="protocol" aria-labelledby="h-prot">
+  <div class="wrap">
+    <h2 id="h-prot">Benchmark protocol</h2>
+    <p class="lede">Each method sees every other frame and must render the frames in between, from the same moving camera, at times it never saw.</p>
+    <div class="block timeline" data-timeline aria-label="Frames 0 to 62: the 32 even frames are inputs, the 31 odd frames are targets"></div>
+    <div class="tl-key"><span><i class="k-in"></i>Input frame (32)</span><span><i class="k-tg"></i>Held-out target (31)</span><span class="tl-note">63-frame window at 30 fps</span></div>
+    <div class="block prot-cards">
+      <article><b>Inputs and targets</b><p>32 input frames, every other frame of a 63-frame window at 30 fps. The 31 frames in between are the targets: each needs a new time and a new camera position. 930 targets over the 30 clips, at 518 × 518.</p></article>
+      <article><b>Motion masks</b><p>A vision-language model (Qwen3-VL-32B) lists the people, animals and vehicles, SAM 3 tracks them, and four motion cues decide which ones move. Shadows are added. The same pipeline runs on every clip, and the benchmark masks are released.</p></article>
+      <article><b>Posed setting</b><p>All methods get the same cameras, estimated with MegaSaM from the input and held-out frames and refined with bundle adjustment.</p></article>
+      <article><b>Pose-free setting</b><p>Each method estimates the target cameras with its own backbone, in one pass over the input and held-out frames. The target cameras are aligned to each reconstruction with the input cameras only.</p></article>
+      <article><b>Metrics</b><p>PSNR, SSIM and LPIPS on the full frame. We also report PSNR and SSIM on the moving region only, from the masks of the two neighboring input frames.</p></article>
+      <article><b>What a method may use</b><p>Reconstruction and motion tracking use only the input frames. Held-out frames are used only to estimate the target cameras and to score.</p></article>
+    </div>
+    <p class="cap">From Sec. 4.2, 4.3, A.6, B.4 and C.4 of the paper.</p>
+  </div>
+</section>
+
+<section class="sec" id="leaderboard" aria-labelledby="h-lb">
+  <div class="wrap">
+    <h2 id="h-lb">Leaderboard</h2>
+    <p class="lede">Results on Everyday4D, as reported in the paper. Lower size means less to store and stream.</p>
+    <div class="block" data-lb>
+      <div class="ctrls"><div class="tabs" role="tablist" aria-label="Setting" data-lbtabs></div></div>
+      <div class="lb-grid">
+        <div class="tbl-wrap"><table class="dtable lb-tbl" data-lbtable></table></div>
+        <figure class="qs"><div class="qs-plot" data-qs></div><figcaption data-qscap></figcaption></figure>
+      </div>
+      <p class="cap" data-lbcap></p>
+    </div>
+    <h3>Does the number of movers matter?</h3>
+    <p class="lede">PSNR of V<span class="sc">AMANA</span>4D on Everyday4D, grouped by the number of moving objects (Table 21). Quality does not drop as the count grows.</p>
+    <div class="block movers-chart" data-movers></div>
+  </div>
+</section>
+
+<section class="sec" id="comparisons" aria-labelledby="h-cmp">
+  <div class="wrap">
+    <h2 id="h-cmp">Comparisons</h2>
+    <p class="lede">Held-out frames of Everyday4D clips, full frame. Pick a setting, a baseline and a clip.</p>
+    <div class="block" data-link="cmp" data-state='{"set":"posed","method":"movies","mlabel":"MoVieS","scene":"e4d_new_04_18527488938","scenelabel":"Motorcycle ride","view":"split"}'><div class="ctrls"><div class="crow"><span class="clab">Setting</span><div class="tabs" role="tablist" aria-label="Setting"><button role="tab" data-set="set:posed" data-extra='{"method":"movies","mlabel":"MoVieS"}'>Posed</button><button role="tab" data-set="set:free" data-extra='{"method":"fl4n","mlabel":"FL4N"}'>Pose-free</button></div></div><div class="crow" data-when="set=posed"><span class="clab">Compare with</span><div class="tabs" role="tablist" aria-label="Baseline"><button role="tab" data-set="method:4dgt" data-extra='{"mlabel":"4DGT"}'>4DGT</button><button role="tab" data-set="method:c4g" data-extra='{"mlabel":"C4G"}'>C4G</button><button role="tab" data-set="method:movies" data-extra='{"mlabel":"MoVieS"}'>MoVieS</button></div></div><div class="crow" data-when="set=free"><span class="clab">Compare with</span><div class="tabs" role="tablist" aria-label="Baseline"><button role="tab" data-set="method:neoverse" data-extra='{"mlabel":"NeoVerse"}'>NeoVerse</button><button role="tab" data-set="method:fl4n" data-extra='{"mlabel":"FL4N"}'>FL4N</button></div></div><div class="crow"><span class="clab">View</span><div class="tabs small" role="tablist" aria-label="View"><button role="tab" data-set="view:split">Side by side</button><button role="tab" data-set="view:wipe">Slider</button></div></div></div><div data-sync><div class="cmp-layout"><div class="gt-col"><div class="lab">Ground truth</div><video preload="none" width="480" height="480" data-fps="7.0" data-pattern="../assets/clips/cmp_{scene}_{set}_gt.mp4?v=1797353911" data-poster-pattern="../assets/posters/cmp_{scene}_{set}_gt.jpg?v=1797353911"></video></div><div class="cmp-main" data-when="view=split"><div class="lgrid cols-2"><div class="lab" data-text="{mlabel}">{mlabel}</div><div class="lab ours"><span class="vsc">Vamana</span>4D (Ours)</div><video preload="none" width="480" height="480" data-fps="7.0" data-pattern="../assets/clips/cmp_{scene}_{set}_{method}.mp4?v=1797353911" data-poster-pattern="../assets/posters/cmp_{scene}_{set}_{method}.jpg?v=1797353911"></video><video preload="none" width="480" height="480" data-fps="7.0" data-pattern="../assets/clips/cmp_{scene}_{set}_ours.mp4?v=1797353911" data-poster-pattern="../assets/posters/cmp_{scene}_{set}_ours.jpg?v=1797353911"></video></div></div><div class="cmp-main" data-when="view=wipe"><div class="lgrid"><div class="lab" data-text="{mlabel} / Vamana4D (Ours), drag to compare">{mlabel} / Vamana4D (Ours), drag to compare</div><div class="stage"><div class="wipe" data-wipe><video preload="none" width="480" height="480" data-fps="7.0" data-pattern="../assets/clips/cmp_{scene}_{set}_ours.mp4?v=1797353911" data-poster-pattern="../assets/posters/cmp_{scene}_{set}_ours.jpg?v=1797353911"></video><div data-wipe-top><video preload="none" width="480" height="480" data-fps="7.0" data-pattern="../assets/clips/cmp_{scene}_{set}_{method}.mp4?v=1797353911" data-poster-pattern="../assets/posters/cmp_{scene}_{set}_{method}.jpg?v=1797353911"></video></div><div class="wipe-line"></div><div class="wipe-knob" data-wipe-handle tabindex="0" role="slider" aria-label="Compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg><use href="#i-lr"/></svg></div><span class="wipe-tag l" data-text="{mlabel}"></span><span class="wipe-tag r"><span class="vsc">Vamana</span>4D (Ours)</span></div></div></div></div></div><div class="ctl"><button class="ctl-btn" data-play aria-pressed="true" aria-label="Pause"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button><input class="ctl-scrub" type="range" min="0" max="1000" value="0" data-scrub aria-label="Seek"><div class="rates" data-rates role="group" aria-label="Playback speed"><button type="button" data-rate="1" aria-pressed="true">1×</button><button type="button" data-rate="2" aria-pressed="false">2×</button></div></div></div><p class="hint"><span data-text="{scenelabel}, Everyday4D"></span></p><div class="scenes" aria-label="Everyday4D clips"><button type="button" data-set="scene:e4d_new_04_18527488938" data-extra='{"scenelabel":"Motorcycle ride"}' data-tip="Motorcycle ride" aria-label="Motorcycle ride"><img src="../assets/posters/cmp_e4d_new_04_18527488938_posed_gt.jpg?v=1795469867" alt="" loading="lazy"></button><button type="button" data-set="scene:e4d_new_13_54913792986c" data-extra='{"scenelabel":"Longboarder"}' data-tip="Longboarder" aria-label="Longboarder"><img src="../assets/posters/cmp_e4d_new_13_54913792986c_posed_gt.jpg?v=1795469871" alt="" loading="lazy"></button><button type="button" data-set="scene:e4d_new_18_52917806758" data-extra='{"scenelabel":"Giraffe"}' data-tip="Giraffe" aria-label="Giraffe"><img src="../assets/posters/cmp_e4d_new_18_52917806758_posed_gt.jpg?v=1795469875" alt="" loading="lazy"></button><button type="button" data-set="scene:e4d_new_24_40271694644" data-extra='{"scenelabel":"Motorbike"}' data-tip="Motorbike" aria-label="Motorbike"><img src="../assets/posters/cmp_e4d_new_24_40271694644_posed_gt.jpg?v=1795469880" alt="" loading="lazy"></button><button type="button" data-set="scene:e4d_new_25_53008653929" data-extra='{"scenelabel":"Roller coaster"}' data-tip="Roller coaster" aria-label="Roller coaster"><img src="../assets/posters/cmp_e4d_new_25_53008653929_posed_gt.jpg?v=1795469881" alt="" loading="lazy"></button><button type="button" data-set="scene:e4d_old_04_14038439123" data-extra='{"scenelabel":"Cyclist"}' data-tip="Cyclist" aria-label="Cyclist"><img src="../assets/posters/cmp_e4d_old_04_14038439123_posed_gt.jpg?v=1795469888" alt="" loading="lazy"></button><button type="button" data-set="scene:e4d_old_50_8025424713" data-extra='{"scenelabel":"Monster trucks"}' data-tip="Monster trucks" aria-label="Monster trucks"><img src="../assets/posters/cmp_e4d_old_50_8025424713_posed_gt.jpg?v=1795469906" alt="" loading="lazy"></button></div></div>
+  </div>
+</section>
+
+<section class="sec" id="licenses" aria-labelledby="h-lic">
+  <div class="wrap">
+    <h2 id="h-lic">Licenses and credits</h2>
+    <p class="lede">Every clip is a short excerpt of a video that its author posted on Flickr under an open license. We read each license on its source page. Each clip keeps its own license.</p>
+    <div class="block lic-sum" data-licsum></div>
+    <div class="block lic-terms">
+      <article><b>Credit the author</b><p>For CC BY and CC BY-SA clips, give the credit line below with a link to the source and the license.</p></article>
+      <article><b>Share alike</b><p>Frames from CC BY-SA clips keep the same license. The release therefore gives one license per clip, not one license for the whole set.</p></article>
+      <article><b>Public domain</b><p>CC0 and Public Domain Mark clips have no conditions. We still credit their authors.</p></article>
+      <article><b>What we changed</b><p>We release only cropped and resampled frames: one square crop per clip at 518 × 518. We recorded no new videos and did not interact with the people shown.</p></article>
+    </div>
+    <div class="block tbl-wrap"><table class="dtable lic-tbl" data-lictable></table></div>
+    <div class="lic-foot"><span class="btn-soft is-soon" aria-disabled="true" title="Coming soon"><svg><use href="#i-down"/></svg>Download frames, masks and credits<small>coming soon</small></span></div>
+    <p class="cap">License, author and title read from each Flickr page on 22 December 2026; all 30 match the licenses recorded when the clips were collected. Some clips show people in public places. We remove any clip on request by its author or by a person shown.</p>
+  </div>
+</section>
+
+<section class="sec" id="cite" aria-labelledby="h-cite">
+  <div class="wrap">
+    <h2 id="h-cite">Citation</h2>
+    <p class="lede">If you use Everyday4D, please cite the paper.</p>
+    <div class="block bib">
+      <button type="button" class="bib-copy" data-copybib><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre data-bib>@article{gupta2026vamana4d,
+  title   = {{VAMANA 4D}: Compact 4D Gaussian Splatting from Casual Videos},
+  author  = {Gupta, Vinayak and Lee, Dae Yeol and Tiwari, Ashish and
+             Su, Guan-Ming and Huang, Jia-Bin},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+    <p class="cap">The arXiv identifier will be added when it is assigned.</p>
+    <p class="back-row"><a class="btn-soft" href="../"><svg><use href="#i-back"/></svg>Back to the project page</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">Everyday4D clips belong to their authors and keep their own licenses (see Licenses). Videos on this page are renders of our method from these clips.</div></footer>
+<script src="../assets/js/e4d-data.js?v=d1"></script>
+<script src="../assets/js/data.js?v=d1"></script>
+<script src="../assets/js/vamana.js"></script>
+<script src="../assets/js/motion.js"></script>
+</body>
+</html>
