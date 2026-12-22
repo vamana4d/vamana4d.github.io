@@ -244,18 +244,19 @@
   }
 
   /* ---------- leaderboard ---------- */
-  // Everyday4D columns of Table 2 (full frame), Table 11 (moving region) and Table 3 (scene-specific, with time).
+  // Everyday4D cells recomputed over the 30 released clips: /fs/nexus-projects/comp4drecon/e4d_cams/PAPER30_TABLES.md (NEW columns).
+  // Size and time columns: paper Tables 2 and 3 (not rebuilt). Scene-specific rows: paper Table 3 (9-clip subset), see cap.
   const LB = {
     posed: { lab: 'Posed', cols: ['PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Moving PSNR ↑', 'Moving SSIM ↑', 'Size (MB) ↓'], dir: [1, 1, -1, 1, 1, -1],
-      rows: [['4DGT', 18.00, 0.579, 0.417, 15.06, 0.388, 21.8], ['MoVieS', 21.16, 0.712, 0.210, 16.35, 0.451, 3133], ['C4G', 17.76, 0.565, 0.540, 14.63, 0.362, 2.76], ['VAMANA4D (ours)', 24.09, 0.784, 0.199, 22.26, 0.740, 4.05]],
-      cap: 'Feed-forward methods with the shared Everyday4D cameras. Full-frame metrics: Table 2. Moving-region PSNR and SSIM: Table 11. Size per scene in MB, from Table 2. Ours at QP27.' },
+      rows: [['4DGT', 17.59, 0.560, 0.447, 15.06, 0.391, 21.8], ['MoVieS', 21.11, 0.707, 0.184, 16.61, 0.467, 3133], ['C4G', 17.87, 0.555, 0.558, 14.76, 0.374, 2.76], ['VAMANA4D (ours)', 24.09, 0.782, 0.202, 22.16, 0.733, 4.05]],
+      cap: 'Everyday4D numbers over the 30 released clips. Feed-forward methods with the shared Everyday4D cameras (Pi3X + bundle adjustment). Ours: mean over the 22 clips scored with these cameras so far (E11, E14, E15, E20, E23, E24, E25, E26 pending). Moving region: 28 clips (no masks at scoring time for E18, E19). Size per scene in MB, from Table 2. Ours at QP27.' },
     free: { lab: 'Pose-free', cols: ['PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Moving PSNR ↑', 'Moving SSIM ↑', 'Size (MB) ↓'], dir: [1, 1, -1, 1, 1, -1],
-      rows: [['NeoVerse', 18.74, 0.574, 0.297, 15.16, 0.374, 200], ['FL4N', 21.56, 0.676, 0.239, 17.07, 0.461, 520], ['VAMANA4D (ours)', 22.33, 0.703, 0.220, 19.34, 0.585, 4.58]],
-      cap: 'Feed-forward methods; each method estimates its own cameras. Full-frame metrics: Table 2. Moving-region PSNR and SSIM: Table 11. Size per scene in MB, from Table 2. Ours at QP27. C4G does not output source cameras, so it is evaluated only in the posed setting.' },
+      rows: [['NeoVerse', 18.56, 0.569, 0.309, 15.25, 0.385, 200], ['FL4N', 21.42, 0.672, 0.241, 17.15, 0.474, 520], ['VAMANA4D (ours)', 22.40, 0.703, 0.223, 19.51, 0.597, 4.58]],
+      cap: 'Everyday4D numbers over the 30 released clips. Feed-forward methods; each method estimates its own cameras. Moving region: 28 clips (no masks at scoring time for E18, E19). Size per scene in MB, from Table 2. Ours at QP27. C4G does not output source cameras, so it is evaluated only in the posed setting.' },
     ttr: { lab: 'Scene-specific', cols: ['Time (min) ↓', 'PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Size (MB) ↓'], dir: [-1, 1, 1, -1, -1],
       rows: [['4DGS', 116.2, 23.94, 0.833, 0.146, 27], ['SoM', 15.0, 23.90, 0.835, 0.189, 9.5], ['SE3BSGS', 162.0, 24.95, 0.860, 0.130, 47], ['USplat4D', 120.2, 24.77, 0.840, 0.126, 74],
         ['MoSca', 66.9, 25.23, 0.856, 0.110, 57], ['MoDec-GS', 28.6, 24.33, 0.863, 0.142, 7.4], ['WorldTree', 76.0, 25.26, 0.856, 0.116, 109], ['VAMANA4D (ours, with TTR)', 9.8, 26.65, 0.890, 0.100, 6.7]],
-      cap: 'Per-scene optimization, all with the posed-setting cameras (Table 3). Ours with test-time refinement (TTR) at QP22. Time: minutes of preprocessing and optimization per scene; time and size as reported in Table 3.' },
+      cap: 'Per-scene optimization (Table 3 of the paper): means over a 9-clip subset, because most of these baselines ran on only 7 to 15 clips. Over all 30 released clips only two methods have scores: WorldTree 26.37 dB / 0.836 / 0.099 and ours with TTR 26.43 dB / 0.837 / 0.132 (PSNR / SSIM / LPIPS). Ours with test-time refinement (TTR) at QP22. Time: minutes of preprocessing and optimization per scene; time and size as reported in Table 3.' },
   };
   const LBL = {   // label side per point in the quality vs size chart
     posed: { MoVieS: 'left' }, free: { FL4N: 'left', NeoVerse: 'left' },
