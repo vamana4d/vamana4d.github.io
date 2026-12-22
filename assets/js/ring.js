@@ -1,124 +1,140 @@
-/* Hero ring: the film scenes stand on a 3D ring. Drag, swipe, arrow keys, buttons or a click turn it;
-   it glides and snaps to the nearest film. Only the front film plays; the others show their poster. */
+/* Hero ring: the film scenes stand on a circle seen from slightly above. The front film is large and plays;
+   the others are small and grow as they turn to the front. Drag / swipe (1:1, with momentum), click, buttons,
+   dots, arrow keys or a horizontal trackpad swipe turn it. All motion is time-based (smooth damp), so it is
+   equally soft at 60 Hz and 120 Hz, and only transform / opacity change per frame. */
 (() => {
   const root = document.querySelector('[data-ring]');
   if (!root) return;
   const stage = root.querySelector('.ring-stage'), ring = root.querySelector('.hring');
   const cards = [...ring.querySelectorAll('.ring-card')], N = cards.length, step = 360 / N;
+  const dims = cards.map((c) => { const d = document.createElement('span'); d.className = 'ring-dim'; c.appendChild(d); return d; });
+  const vids = cards.map((c) => c.querySelector('video'));
   const dots = [...root.querySelectorAll('[data-ring-dot]')], credit = root.querySelector('[data-ring-credit]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let rot = 0, vel = 0, target = 0, dragging = false, active = -1, inView = true, raf = 0, r = 0;
   const mod = (a, n) => ((a % n) + n) % n;
 
-  const layout = () => {
-    const w = cards[0].offsetWidth || 1;
-    r = w * 1.18;                                        // radius of the circle the cards stand on
-    stage.style.height = `${Math.round(w * 1.24)}px`;   // room for the raised back cards
-    paint();
-  };
+  let W = 1;                 // front card width (px), read only on resize
+  let rot = 0, vel = 0;      // ring angle (deg) and its velocity (deg/s) for the smooth damp
+  let target = 0, dragging = false, active = -1, inView = true, raf = 0, last = 0;
+  const SMOOTH = 0.42;       // seconds to (almost) reach the target: larger = softer
 
-  const play = (i) => {
-    cards.forEach((c, j) => {
-      const v = c.querySelector('video');
-      if (j === i) {
-        if (!v.src) v.src = v.dataset.src;
-        if (inView) v.play().catch(() => {});
-      } else if (!v.paused) v.pause();
-    });
+  // Unity-style SmoothDamp: critically damped, no overshoot, frame-rate independent
+  const smoothDamp = (cur, tgt, dt) => {
+    const omega = 2 / SMOOTH, x = omega * dt, exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+    const change = cur - tgt, temp = (vel + omega * change) * dt;
+    vel = (vel - omega * temp) * exp;
+    let out = tgt + (change + temp) * exp;
+    if ((tgt - cur > 0) === (out > tgt)) { out = tgt; vel = 0; }
+    return out;
   };
 
   const setActive = (i) => {
     if (i === active) return;
     active = i;
     cards.forEach((c, j) => { c.classList.toggle('is-front', j === i); c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
-    dots.forEach((d, j) => d.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+    dots.forEach((dt, j) => dt.setAttribute('aria-selected', j === i ? 'true' : 'false'));
     if (credit) credit.textContent = cards[i].dataset.credit;
-    play(i);
+    vids.forEach((v, j) => { if (j !== i && !v.paused) v.pause(); });
+    if (inView) vids[i].play().catch(() => {});
   };
 
   const paint = () => {
-    // cards face the viewer and sit on a circle seen from slightly above: back cards are farther, higher and darker
-    const w = cards[0].offsetWidth || 1, lift = w * 0.17;
-    cards.forEach((c, i) => {
-      const a = (i * step + rot) * Math.PI / 180, cz = Math.cos(a), d = (cz + 1) / 2;   // d = 1 front, 0 back
-      const x = r * Math.sin(a), z = r * (cz - 1), y = -lift * (1 - cz);
-      c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px)`;
+    for (let i = 0; i < N; i++) {
+      const a = (i * step + rot) * Math.PI / 180, cz = Math.cos(a), d = (cz + 1) / 2;   // d: 1 front, 0 back
+      const s = 0.26 + 0.74 * d * d * d;                       // size: 1 front, ~0.45 sides, ~0.26 back
+      const x = W * 0.86 * Math.sin(a), y = -W * 0.4 * (1 - cz) / 2;
+      const c = cards[i];
+      c.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
       c.style.zIndex = String(Math.round(d * 100));
-      c.style.opacity = (0.35 + 0.65 * d ** 1.3).toFixed(3);
-      c.style.filter = `brightness(${(0.4 + 0.6 * d ** 1.2).toFixed(3)})`;
-      c.style.pointerEvents = 'auto';
-    });
+      c.style.opacity = (0.45 + 0.55 * d ** 1.4).toFixed(3);
+      dims[i].style.opacity = (0.62 * (1 - d) ** 1.1).toFixed(3);
+    }
     setActive(mod(Math.round(-rot / step), N));
   };
 
-  const tick = () => {
-    if (!dragging) {                                   // critically damped spring toward the target angle
-      const k = 0.085, damp = 0.72;
-      vel = vel * damp + (target - rot) * k;
-      rot += vel;
-      if (Math.abs(target - rot) < 0.02 && Math.abs(vel) < 0.02) { rot = target; vel = 0; paint(); raf = 0; return; }
+  const frame = (t) => {
+    const dt = Math.min(0.05, last ? (t - last) / 1000 : 1 / 60); last = t;
+    if (!dragging) {
+      rot = smoothDamp(rot, target, dt);
+      if (Math.abs(target - rot) < 0.06 && Math.abs(vel) < 0.6) { rot = target; vel = 0; paint(); raf = 0; last = 0; return; }
     }
     paint();
-    raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(frame);
   };
-  const go = () => { if (still) { rot = target; vel = 0; paint(); return; } if (!raf) raf = requestAnimationFrame(tick); };
+  const go = () => {
+    if (still) { rot = target; vel = 0; paint(); return; }
+    if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+  };
   const to = (i) => { target = -i * step + Math.round((rot + i * step) / 360) * 360; go(); };   // shortest way round
   const by = (n) => { target = Math.round(target / step) * step - n * step; go(); };
 
-  // drag / swipe with a fling
-  let x0 = 0, r0 = 0, lastX = 0, lastT = 0, v = 0, moved = false, pid = null;
+  // ---- drag / swipe: follows the finger 1:1, then keeps its speed and settles on the nearest film
+  const degPerPx = () => step / (W * 0.72);                   // dragging ~0.7 of a card turns one film
+  let pid = null, x0 = 0, r0 = 0, moved = false, samples = [];
   stage.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    dragging = true; moved = false; pid = e.pointerId;
-    x0 = lastX = e.clientX; r0 = rot; lastT = performance.now(); v = 0;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pid = e.pointerId; x0 = e.clientX; r0 = rot; moved = false; dragging = true; vel = 0;
+    samples = [[performance.now(), e.clientX]];
     stage.classList.add('grabbing');
-    if (!raf && !still) raf = requestAnimationFrame(tick);
+    if (!raf && !still) { last = 0; raf = requestAnimationFrame(frame); }
   });
-  addEventListener('pointermove', (e) => {
+  stage.addEventListener('pointermove', (e) => {
     if (!dragging || e.pointerId !== pid) return;
-    const dx = e.clientX - x0, w = cards[0].offsetWidth || 1;
-    if (Math.abs(dx) > 4 && !moved) { moved = true; try { stage.setPointerCapture(pid); } catch (_) {} }
-    rot = r0 + dx * (step / (w * 0.85));
-    const t = performance.now();
-    if (t > lastT) { v = (e.clientX - lastX) / (t - lastT); lastX = e.clientX; lastT = t; }
+    const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 5) { moved = true; try { stage.setPointerCapture(pid); } catch (_) {} }
+    if (!moved) return;
+    rot = r0 + dx * degPerPx();
+    const t = performance.now(); samples.push([t, e.clientX]);
+    while (samples.length > 2 && t - samples[0][0] > 90) samples.shift();   // velocity over the last ~90 ms
     if (still) paint();
   });
-  const end = (e) => {
+  const release = (e) => {
     if (!dragging || (e && e.pointerId !== pid)) return;
     dragging = false; stage.classList.remove('grabbing');
-    const w = cards[0].offsetWidth || 1, fling = v * 260 * (step / (w * 0.85));
-    target = Math.round((rot + fling) / step) * step;
-    vel = 0; go();
+    if (!moved) return;
+    const [ta, xa] = samples[0], [tb, xb] = samples[samples.length - 1];
+    const vpx = tb > ta ? (xb - xa) / (tb - ta) * 1000 : 0;   // px/s
+    vel = vpx * degPerPx();                                    // hand the finger's speed to the ring
+    const proj = rot + vel * 0.22;                             // where that speed would carry it
+    const lim = 2 * step;                                      // a hard fling turns at most 2 films
+    target = Math.round(Math.max(rot - lim, Math.min(rot + lim, proj)) / step) * step;
+    go();
   };
-  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+  stage.addEventListener('lostpointercapture', release);
 
-  // click a side card: bring it to the front (a drag never counts as a click)
+  // ---- click a card (not after a drag): bring it to the front
   cards.forEach((c, i) => c.addEventListener('click', () => { if (!moved && i !== active) to(i); }));
   root.querySelector('[data-ring-prev]').addEventListener('click', () => by(-1));
   root.querySelector('[data-ring-next]').addEventListener('click', () => by(1));
-  dots.forEach((d, i) => d.addEventListener('click', () => to(i)));
+  dots.forEach((dt, i) => dt.addEventListener('click', () => to(i)));
   stage.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { by(-1); e.preventDefault(); }
     if (e.key === 'ArrowRight') { by(1); e.preventDefault(); }
   });
-  // horizontal scroll (trackpad) turns the ring; vertical scroll still scrolls the page
-  let wheelAcc = 0, wheelT = 0;
+  // ---- horizontal trackpad swipe turns the ring; vertical scrolling still scrolls the page
+  let acc = 0, wt = 0;
   stage.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();
-    wheelAcc += e.deltaX;
-    const t = performance.now();
-    if (Math.abs(wheelAcc) > 60 && t - wheelT > 260) { by(wheelAcc > 0 ? 1 : -1); wheelAcc = 0; wheelT = t; }
+    acc += e.deltaX; const t = performance.now();
+    if (Math.abs(acc) > 50 && t - wt > 320) { by(acc > 0 ? 1 : -1); acc = 0; wt = t; }
   }, { passive: false });
 
-  // play only while the hero is on screen
+  // ---- videos: every card gets its source up front (headers only), so a switch never waits; only the front plays
+  vids.forEach((v) => { v.preload = 'metadata'; v.src = v.dataset.src; });
   new IntersectionObserver(([e]) => {
     inView = e.isIntersecting;
-    const vid = cards[active] && cards[active].querySelector('video');
-    if (!vid) return;
-    if (inView) { if (!vid.src) vid.src = vid.dataset.src; vid.play().catch(() => {}); } else vid.pause();
-  }, { threshold: 0.2 }).observe(stage);
+    const v = vids[active]; if (!v) return;
+    if (inView) v.play().catch(() => {}); else v.pause();
+  }, { threshold: 0.15 }).observe(stage);
 
-  const ro = new ResizeObserver(layout); ro.observe(stage);
+  const layout = () => {
+    W = cards[0].offsetWidth || 1;
+    stage.style.height = `${Math.round(W * 1.12)}px`;
+    paint();
+  };
+  new ResizeObserver(layout).observe(stage);
   layout();
 })();

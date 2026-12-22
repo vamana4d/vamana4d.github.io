@@ -359,28 +359,24 @@ html { zoom: 0.9; }
 .hero-affil { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 30px; margin: 0 auto 28px; font-size: clamp(15px, 1.4vw, 18px); color: #d6d6da; }
 .hero-authors sup, .hero-affil sup { font-size: .62em; margin-left: 1px; }
 
-/* ---------- hero ring: film scenes on a 3D ring (ring.js) ---------- */
-.hero-ring { max-width: 1180px; padding: 0 28px; overflow: hidden; }
-.ring-stage { position: relative; perspective: 1500px; perspective-origin: 50% 30%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+/* ---------- hero ring: film scenes on a circle (ring.js sets transform / opacity per frame) ---------- */
+.hero-ring { max-width: 1400px; padding: 0 20px; overflow: hidden; }
+.ring-stage { position: relative; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
 .ring-stage.grabbing { cursor: grabbing; }
 .ring-stage:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,.55); border-radius: 18px; }
-.hring { position: absolute; left: 50%; bottom: 0; width: min(460px, 60vw); aspect-ratio: 1 / 1; margin-left: calc(min(460px, 60vw) / -2); transform-style: preserve-3d; }
-.ring-card { position: absolute; inset: 0; margin: 0; will-change: transform, opacity; }
-.ring-card video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--vr, 14px); background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.55); pointer-events: none; }
-.ring-card figcaption { position: absolute; left: 0; right: 0; bottom: -30px; text-align: center; font-size: 14px; color: #d6d6da; opacity: 0; transition: opacity .3s; }
-.ring-card.is-front figcaption { opacity: 1; }
+.hring { position: absolute; left: 50%; bottom: 0; width: min(780px, 88vw); aspect-ratio: 1 / 1; margin-left: calc(min(780px, 88vw) / -2); }
+.ring-card { position: absolute; inset: 0; margin: 0; transform-origin: 50% 50%; will-change: transform, opacity; backface-visibility: hidden; contain: layout paint; }
+.ring-card video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--vr, 16px); background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.6); pointer-events: none; }
+.ring-dim { position: absolute; inset: 0; border-radius: var(--vr, 16px); background: #000; pointer-events: none; will-change: opacity; }
+.ring-card figcaption { display: none; }
 .ring-card:not(.is-front) { cursor: pointer; }
-.ring-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 44px; }
-.ring-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #ececec; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
-.ring-btn:hover { background: rgba(255,255,255,.08); }
+.ring-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 26px; }
+.ring-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #ececec; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; transition: background .2s; }
+.ring-btn:hover { background: rgba(255,255,255,.1); }
 .ring-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ring-dots { display: flex; gap: 10px; }
-.ring-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); cursor: pointer; }
-.ring-dots button[aria-selected="true"] { background: #fff; transform: scale(1.25); }
+.ring-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s; }
+.ring-dots button[aria-selected="true"] { background: #fff; transform: scale(1.35); }
 .hero-ring .hero-note { text-align: center; }
-@media (max-width: 600px) {
-  .hero-ring { padding: 0 8px; }
-  .hring { width: 62vw; margin-left: -31vw; }
-  .ring-nav { margin-top: 38px; }
-}
-@media (prefers-reduced-motion: reduce) { .ring-card figcaption { transition: none; } }
+@media (max-width: 600px) { .hero-ring { padding: 0 6px; } .ring-nav { margin-top: 18px; } }
+@media (prefers-reduced-motion: reduce) { .ring-dots button, .ring-btn { transition: none; } }
