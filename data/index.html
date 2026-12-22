@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/final.css?v=fz1">
 <link rel="stylesheet" href="../assets/css/motion.css">
-<link rel="stylesheet" href="../assets/css/data.css?v=d2">
+<link rel="stylesheet" href="../assets/css/data.css?v=d3">
 </head>
 <body class="dpage">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -43,12 +43,12 @@
     <p class="dh-sub">Thirty casual videos with a moving camera and moving people, animals and vehicles, to test 4D reconstruction on the videos people really film.</p>
     <div class="dh-links">
       <a class="btn-soft" href="../paper.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Paper</a>
-      <span class="btn-soft is-soon" aria-disabled="true" title="Coming soon"><svg><use href="#i-down"/></svg>Download<small>coming soon</small></span>
+      <a class="btn-soft" href="https://huggingface.co/datasets/vinayakgupta/Everyday4D" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>Download</a>
       <a class="btn-soft" href="../"><svg><use href="#i-back"/></svg>Project page</a>
     </div>
     <dl class="kpis">
       <div><dt>clips</dt><dd>30</dd><span>19 outdoor, 11 indoor</span></div>
-      <div><dt>held-out frames</dt><dd>930</dd><span>31 per clip, at 518 × 518</span></div>
+      <div><dt>held-out frames</dt><dd>780</dd><span>26 per clip, at 518 × 518</span></div>
       <div><dt>median camera rotation</dt><dd>23.3°</dd><span>up to 151.5°</span></div>
       <div><dt>clips with 2+ movers</dt><dd>11</dd><span>up to 10 movers</span></div>
       <div><dt>open licenses</dt><dd>30 / 30</dd><span>CC BY, CC BY-SA, CC0, PDM</span></div>
@@ -77,11 +77,11 @@
           <tr><td>DyCheck</td><td>6</td><td>apple, block, paper-windmill, space-out, spin, teddy</td><td>little camera motion</td><td>32 views of cameras 1, 2 at input times</td><td>192</td><td class="nw">504 × 504</td></tr>
           <tr><td>NVIDIA</td><td>7</td><td>Balloon1, Balloon2, Jumping, Playground, Skating, Truck, Umbrella</td><td>static</td><td>96 views of cameras 1, 2, 3 at input times</td><td>672</td><td class="nw">504 × 504</td></tr>
           <tr><td>TUM fr3</td><td>8</td><td>sitting and walking sequences</td><td>little camera motion</td><td>31 in-between frames, same camera</td><td>248</td><td class="nw">504 × 504</td></tr>
-          <tr class="ours"><td>Everyday4D</td><td>30</td><td>people, animals, vehicles, machines, fire; 19 outdoor, 11 indoor</td><td>median rotation 23.3°, up to 151.5°</td><td>31 in-between frames, same camera</td><td>930</td><td class="nw">518 × 518</td></tr>
+          <tr class="ours"><td>Everyday4D</td><td>30</td><td>people, animals, vehicles, machines, fire; 19 outdoor, 11 indoor</td><td>median rotation 23.3°, up to 151.5°</td><td>26 in-between frames, same camera</td><td>780</td><td class="nw">518 × 518</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="cap">All datasets use 32 input frames: every other frame of a 63-frame window at 30 fps. Camera motion of DyCheck, NVIDIA and TUM is described in Sec. B.1 of the paper.</p>
+    <p class="cap">DyCheck, NVIDIA and TUM use 32 input frames: every other frame of a 63-frame window at 30 fps. Everyday4D uses 27 input frames at a per-clip stride of 2 to 10 source frames (sources at 15 to 30 fps, windows of 2.1 to 8.7 s). Camera motion of DyCheck, NVIDIA and TUM is described in Sec. B.1 of the paper.</p>
   </div>
 </section>
 
@@ -130,18 +130,18 @@
 <section class="sec" id="protocol" aria-labelledby="h-prot">
   <div class="wrap">
     <h2 id="h-prot">Benchmark protocol</h2>
-    <p class="lede">Each method sees every other frame and must render the frames in between, from the same moving camera, at times it never saw.</p>
-    <div class="block timeline" data-timeline aria-label="Frames 0 to 62: the 32 even frames are inputs, the 31 odd frames are targets"></div>
-    <div class="tl-key"><span><i class="k-in"></i>Input frame (32)</span><span><i class="k-tg"></i>Held-out target (31)</span><span class="tl-note">63-frame window at 30 fps</span></div>
+    <p class="lede">Each method sees 27 frames of a clip and must render the 26 frames in between, from the same moving camera, at times it never saw.</p>
+    <div class="block timeline" data-timeline aria-label="Frames 0 to 52: the 27 even frames are inputs, the 26 odd frames are targets"></div>
+    <div class="tl-key"><span><i class="k-in"></i>Input frame (27)</span><span><i class="k-tg"></i>Held-out target (26)</span><span class="tl-note">53 benchmark frames; inputs every 2 to 10 source frames</span></div>
     <div class="block prot-cards">
-      <article><b>Inputs and targets</b><p>32 input frames, every other frame of a 63-frame window at 30 fps. The 31 frames in between are the targets: each needs a new time and a new camera position. 930 targets over the 30 clips, at 518 × 518.</p></article>
+      <article><b>Inputs and targets</b><p>27 input frames at a constant per-clip stride of 2 to 10 source frames; the sources run at 15 to 30 fps, so a window covers 2.1 to 8.7 s. One target lies between each pair of consecutive inputs: 26 per clip, 780 in total, at 518 × 518. Each target needs a new time and a new camera position.</p></article>
       <article><b>Motion masks</b><p>A vision-language model (Qwen3-VL-32B) lists the people, animals and vehicles, SAM 3 tracks them, and four motion cues decide which ones move. Shadows are added. The same pipeline runs on every clip, and the benchmark masks are released.</p></article>
-      <article><b>Posed setting</b><p>All methods get the same cameras, estimated with MegaSaM from the input and held-out frames and refined with bundle adjustment.</p></article>
+      <article><b>Posed setting</b><p>All methods get the same cameras. Pi3X runs jointly on all 53 frames, then a global bundle adjustment of all 53 views refines them on static pixels. The campfire clip (E24) has no static region and keeps the Pi3X cameras.</p></article>
       <article><b>Pose-free setting</b><p>Each method estimates the target cameras with its own backbone, in one pass over the input and held-out frames. The target cameras are aligned to each reconstruction with the input cameras only.</p></article>
-      <article><b>Metrics</b><p>PSNR, SSIM and LPIPS on the full frame. We also report PSNR and SSIM on the moving region only, from the masks of the two neighboring input frames.</p></article>
+      <article><b>Metrics</b><p>PSNR, SSIM and LPIPS (AlexNet) on the full 518 × 518 frame, averaged over the 26 targets of a clip and then over clips. Moving-region PSNR and SSIM use the target masks: the union of the masks of the two neighboring input frames.</p></article>
       <article><b>What a method may use</b><p>Reconstruction and motion tracking use only the input frames. Held-out frames are used only to estimate the target cameras and to score.</p></article>
     </div>
-    <p class="cap">From Sec. 4.2, 4.3, A.6, B.4 and C.4 of the paper.</p>
+    <p class="cap">From the protocol of the Everyday4D release (README) and Sec. 4.3 and C.4 of the paper.</p>
   </div>
 </section>
 
@@ -183,7 +183,7 @@
       <article><b>What we changed</b><p>We release only cropped and resampled frames: one square crop per clip at 518 × 518. We recorded no new videos and did not interact with the people shown.</p></article>
     </div>
     <div class="block tbl-wrap"><table class="dtable lic-tbl" data-lictable></table></div>
-    <div class="lic-foot"><span class="btn-soft is-soon" aria-disabled="true" title="Coming soon"><svg><use href="#i-down"/></svg>Download frames, masks and credits<small>coming soon</small></span></div>
+    <div class="lic-foot"><a class="btn-soft" href="https://huggingface.co/datasets/vinayakgupta/Everyday4D" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>Download frames, cameras, masks and credits</a></div>
     <p class="cap">License, author and title read from each Flickr page on 22 December 2026; all 30 match the licenses recorded when the clips were collected. Some clips show people in public places. We remove any clip on request by its author or by a person shown.</p>
   </div>
 </section>
@@ -209,7 +209,7 @@
 </main>
 <footer class="foot"><div class="wrap">Everyday4D clips belong to their authors and keep their own licenses (see Licenses). Outside Comparisons, every video on this page is an original clip in the benchmark crop; Comparisons show renders of each method.</div></footer>
 <script src="../assets/js/e4d-data.js?v=d2"></script>
-<script src="../assets/js/data.js?v=d2"></script>
+<script src="../assets/js/data.js?v=d3"></script>
 <script src="../assets/js/vamana.js"></script>
 <script src="../assets/js/motion.js"></script>
 </body>

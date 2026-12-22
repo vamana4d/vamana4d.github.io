@@ -147,7 +147,7 @@ button.drow { cursor: pointer; } button.drow:hover { background: var(--band); }
 .ctile.off:hover .cm { transform: none; box-shadow: var(--soft); }
 
 /* protocol timeline */
-.timeline { position: relative; display: grid; grid-template-columns: repeat(63, 1fr); gap: 3px; max-width: 1000px; padding: 22px 20px; border-radius: 16px; box-shadow: var(--soft); background: var(--paper); }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(53, 1fr); gap: 3px; max-width: 1000px; padding: 22px 20px; border-radius: 16px; box-shadow: var(--soft); background: var(--paper); }
 .timeline i { display: block; height: 36px; border-radius: 3px; }
 .timeline i.in { background: var(--ink); }
 .timeline i.tg { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--accent); }

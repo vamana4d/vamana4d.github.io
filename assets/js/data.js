@@ -239,7 +239,7 @@
   /* ---------- protocol timeline ---------- */
   const tlb = $('[data-timeline]');
   if (tlb) {
-    for (let i = 0; i < 63; i++) { const f = h('i', i % 2 ? 'tg' : 'in'); f.style.setProperty('--i', i); f.title = `Frame ${i}: ${i % 2 ? 'held-out target' : 'input'}`; tlb.appendChild(f); }
+    for (let i = 0; i < 53; i++) { const f = h('i', i % 2 ? 'tg' : 'in'); f.style.setProperty('--i', i); f.title = `Frame ${i}: ${i % 2 ? 'held-out target' : 'input'}`; tlb.appendChild(f); }
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { tlb.classList.add('seen'); o.disconnect(); } }, { threshold: .4 }).observe(tlb);
   }
 
