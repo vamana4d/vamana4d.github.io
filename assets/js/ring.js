@@ -13,7 +13,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mod = (a, n) => ((a % n) + n) % n;
 
-  let W = 1;                 // front card width (px), read only on resize
+  let W = 1, R = 1;          // front card width and ring radius (px), read only on resize
   let rot = 0, vel = 0;      // ring angle (deg) and its velocity (deg/s) for the smooth damp
   let target = 0, dragging = false, active = -1, inView = true, raf = 0, last = 0;
   const SMOOTH = 0.42;       // seconds to (almost) reach the target: larger = softer
@@ -43,7 +43,7 @@
     for (let i = 0; i < N; i++) {
       const a = (i * step + rot) * Math.PI / 180, cz = Math.cos(a), d = (cz + 1) / 2;   // d: 1 front, 0 back
       const s = 0.26 + 0.74 * d * d * d;                       // size: 1 front, ~0.45 sides, ~0.26 back
-      const x = W * 0.86 * Math.sin(a), y = -W * 0.4 * (1 - cz) / 2;
+      const x = R * Math.sin(a), y = -W * 0.4 * (1 - cz) / 2;
       const c = cards[i];
       c.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
       c.style.zIndex = String(Math.round(d * 100));
@@ -134,6 +134,11 @@
 
   const layout = () => {
     W = cards[0].offsetWidth || 1;
+    // wide screens: the outer edges of the left/right films line up with the stage (= every section below);
+    // narrow screens: the side films peek in from the screen edges
+    const sw = stage.clientWidth || W, sSide = 0.26 + 0.74 * ((Math.cos(step * Math.PI / 180) + 1) / 2) ** 3;
+    const fit = (sw / 2 - sSide * W / 2) / Math.sin(step * Math.PI / 180);
+    R = sw > 1.5 * W ? fit : W * 0.86;
     stage.style.height = `${Math.round(W * 1.12)}px`;
     paint();
   };

@@ -145,7 +145,7 @@ video, .media-img { border-radius: var(--vr); }
 }
 
 /* round 5: one content width for every block */
-:root { --content: 1080px; }
+:root { --content: min(1400px, calc(100vw - 56px)); }
 .wrap { max-width: calc(var(--content) + 56px); }
 .block, .single, .duo, .movie, .ctl, .mpick { max-width: var(--content); margin-left: auto; margin-right: auto; }
 .ctl { margin-top: 14px; }
@@ -360,7 +360,8 @@ html { zoom: 0.9; }
 .hero-authors sup, .hero-affil sup { font-size: .62em; margin-left: 1px; }
 
 /* ---------- hero ring: film scenes on a circle (ring.js sets transform / opacity per frame) ---------- */
-.hero-ring { max-width: 1400px; padding: 0 20px; overflow: hidden; }
+.hero-ring { max-width: var(--content); padding: 0 28px; box-sizing: content-box; overflow: visible; }
+.hero { overflow-x: clip; }
 .ring-stage { position: relative; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
 .ring-stage.grabbing { cursor: grabbing; }
 .ring-stage:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,.55); border-radius: 18px; }
@@ -378,7 +379,7 @@ html { zoom: 0.9; }
 .ring-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s; }
 .ring-dots button[aria-selected="true"] { background: #fff; transform: scale(1.35); }
 .hero-ring .hero-note { text-align: center; }
-@media (max-width: 600px) { .hero-ring { padding: 0 6px; } .ring-nav { margin-top: 18px; } }
+@media (max-width: 600px) { .hero-ring { padding: 0 16px; } .ring-nav { margin-top: 18px; } }
 @media (prefers-reduced-motion: reduce) { .ring-dots button, .ring-btn { transition: none; } }
 
 /* hero: paper / data buttons, footnote */
