@@ -1122,6 +1122,39 @@ window.GALLERY = [
 "inset": true
 },
 {
+"id": "newer_wss_america",
+"title": "West Side Story",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_newer_wss_america.mp4?v=1797966837",
+"poster": "assets/posters/mov2_newer_wss_america.jpg?v=1797966837",
+"inthumb": "assets/posters/gin_movie_newer_wss_america.jpg?v=1797966837",
+"placeholder": false,
+"inset": true
+},
+{
+"id": "meme_rickroll",
+"title": "Never Gonna Give You Up",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_meme_rickroll.mp4?v=1797966837",
+"poster": "assets/posters/mov2_meme_rickroll.jpg?v=1797966837",
+"inthumb": "assets/posters/gin_movie_meme_rickroll.jpg?v=1797966837",
+"placeholder": false,
+"inset": true
+},
+{
+"id": "dhurandhar_camp_walk",
+"title": "Dhurandhar",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_dhurandhar_camp_walk.mp4?v=1797966837",
+"poster": "assets/posters/mov2_dhurandhar_camp_walk.jpg?v=1797966837",
+"inthumb": "assets/posters/gin_movie_dhurandhar_camp_walk.jpg?v=1797966837",
+"placeholder": false,
+"inset": true
+},
+{
 "id": "new04_18527488938",
 "title": "Motorcycle ride",
 "set": "e4d",
