@@ -15,9 +15,9 @@
   const place = (v, b) => {
     const host = v.parentElement;
     if (getComputedStyle(host).position === 'static') host.classList.add('fz-host');
-    const w = v.offsetWidth, fs = Math.max(9.5, Math.min(15, w * 0.022)), pad = Math.round(Math.max(6, Math.min(16, w * 0.022)));
+    const w = v.offsetWidth, fs = Math.max(12, Math.min(22, w * 0.032)), pad = Math.round(Math.max(8, Math.min(20, w * 0.026)));
     b.style.setProperty('--fz', fs.toFixed(1) + 'px');
-    b.classList.toggle('fz-mini', w < 150);   // tiny tiles (phone gallery): the snowflake alone, so the input inset stays clear
+    b.classList.toggle('fz-mini', w < 120);   // tiny tiles (phone gallery): the snowflake alone, so the input inset stays clear
     b.style.top = (v.offsetTop + pad) + 'px';
     b.style.right = (host.clientWidth - v.offsetLeft - w + pad) + 'px';
   };
