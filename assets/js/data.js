@@ -247,7 +247,7 @@
   // Size and time columns: paper Tables 2 and 3 (not rebuilt). Scene-specific rows: paper Table 3 (9-clip subset), see cap.
   const LB = {
     posed: { lab: 'Posed', cols: ['PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Moving PSNR ↑', 'Moving SSIM ↑', 'Size (MB) ↓'], dir: [1, 1, -1, 1, 1, -1],
-      rows: [['4DGT', 17.73, 0.572, 0.432, 15.00, 0.383, 21.8], ['MoVieS', 21.10, 0.710, 0.182, 16.62, 0.464, 3133], ['C4G', 17.63, 0.560, 0.549, 14.54, 0.361, 2.76], ['VAMANA4D (ours)', 24.09, 0.782, 0.202, 22.16, 0.733, 4.05]],
+      rows: [['4DGT', 17.59, 0.560, 0.447, 15.06, 0.391, 21.8], ['MoVieS', 21.11, 0.707, 0.184, 16.61, 0.467, 3133], ['C4G', 17.87, 0.555, 0.558, 14.76, 0.374, 2.76], ['VAMANA4D (ours)', 24.04, 0.769, 0.214, 22.18, 0.733, 4.05]],
       cap: 'Feed-forward methods with the shared Everyday4D cameras. Size per scene in MB. Ours at QP27.' },
     free: { lab: 'Pose-free', cols: ['PSNR ↑', 'SSIM ↑', 'LPIPS ↓', 'Moving PSNR ↑', 'Moving SSIM ↑', 'Size (MB) ↓'], dir: [1, 1, -1, 1, 1, -1],
       rows: [['NeoVerse', 18.56, 0.569, 0.309, 15.25, 0.385, 200], ['FL4N', 21.42, 0.672, 0.241, 17.15, 0.474, 520], ['VAMANA4D (ours)', 22.40, 0.703, 0.223, 19.51, 0.597, 4.58]],
