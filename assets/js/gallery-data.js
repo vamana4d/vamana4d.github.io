@@ -1313,8 +1313,8 @@ window.GALLERY = [
 "title": "Robot and crowd",
 "set": "e4d",
 "setLabel": "Everyday4D",
-"ours": "assets/clips/gal2_e4d_new19_15957155972.mp4?v=e4dorig",
-"poster": "assets/posters/gal2_e4d_new19_15957155972.jpg?v=e4dorig",
+"ours": "assets/clips/gal2_e4d_new19_15957155972.mp4?v=e4dfix1223",
+"poster": "assets/posters/gal2_e4d_new19_15957155972.jpg?v=e4dfix1223",
 "inthumb": "assets/posters/gin_e4d_new19_15957155972.jpg?v=1795511614",
 "placeholder": false,
 "inset": true
@@ -1478,8 +1478,8 @@ window.GALLERY = [
 "title": "Goats",
 "set": "e4d",
 "setLabel": "Everyday4D",
-"ours": "assets/clips/gal2_e4d_old35_12420488225.mp4?v=e4dorig",
-"poster": "assets/posters/gal2_e4d_old35_12420488225.jpg?v=e4dorig",
+"ours": "assets/clips/gal2_e4d_old35_12420488225.mp4?v=e4dfix1223",
+"poster": "assets/posters/gal2_e4d_old35_12420488225.jpg?v=e4dfix1223",
 "inthumb": "assets/posters/gin_e4d_old35_12420488225.jpg?v=1795511621",
 "placeholder": false,
 "inset": true
@@ -1511,8 +1511,8 @@ window.GALLERY = [
 "title": "Wheelie",
 "set": "e4d",
 "setLabel": "Everyday4D",
-"ours": "assets/clips/gal2_e4d_old46_9636221089.mp4?v=e4dorig",
-"poster": "assets/posters/gal2_e4d_old46_9636221089.jpg?v=e4dorig",
+"ours": "assets/clips/gal2_e4d_old46_9636221089.mp4?v=e4dfix1223",
+"poster": "assets/posters/gal2_e4d_old46_9636221089.jpg?v=e4dfix1223",
 "inthumb": "assets/posters/gin_e4d_old46_9636221089.jpg?v=1795511622",
 "placeholder": false,
 "inset": true
@@ -1555,8 +1555,8 @@ window.GALLERY = [
 "title": "Boxing",
 "set": "e4d",
 "setLabel": "Everyday4D",
-"ours": "assets/clips/gal2_e4d_old57_14784663733.mp4?v=e4dorig",
-"poster": "assets/posters/gal2_e4d_old57_14784663733.jpg?v=e4dorig",
+"ours": "assets/clips/gal2_e4d_old57_14784663733.mp4?v=e4dfix1223",
+"poster": "assets/posters/gal2_e4d_old57_14784663733.jpg?v=e4dfix1223",
 "inthumb": "assets/posters/gin_e4d_old57_14784663733.jpg?v=1795511623",
 "placeholder": false,
 "inset": true
