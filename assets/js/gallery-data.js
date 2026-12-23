@@ -517,6 +517,17 @@ window.GALLERY = [
 "inset": true
 },
 {
+"id": "baahubali2_after_arrows_v2",
+"title": "Baahubali 2",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_baahubali2_after_arrows_v2.mp4?v=1798035198",
+"poster": "assets/posters/mov2_baahubali2_after_arrows_v2.jpg?v=1798035198",
+"inthumb": "assets/posters/gin_movie_baahubali2_after_arrows_v2.jpg?v=1798035198",
+"placeholder": false,
+"inset": true
+},
+{
 "id": "22_playfreeze",
 "title": "Easter Parade",
 "set": "movie",
@@ -535,6 +546,17 @@ window.GALLERY = [
 "ours": "assets/clips/mov2_m100_sB_pulpfiction1.mp4?v=1797881410",
 "poster": "assets/posters/mov2_m100_sB_pulpfiction1.jpg?v=1797881410",
 "inthumb": "assets/posters/gin_movie_m100_sB_pulpfiction1.jpg?v=1795511668",
+"placeholder": false,
+"inset": true
+},
+{
+"id": "godzilla_gibraltar_climb",
+"title": "Godzilla x Kong",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_godzilla_gibraltar_climb.mp4?v=1798035198",
+"poster": "assets/posters/mov2_godzilla_gibraltar_climb.jpg?v=1798035198",
+"inthumb": "assets/posters/gin_movie_godzilla_gibraltar_climb.jpg?v=1798035198",
 "placeholder": false,
 "inset": true
 },
@@ -561,6 +583,17 @@ window.GALLERY = [
 "inset": true
 },
 {
+"id": "thor_loki_get_help",
+"title": "Thor: Ragnarok",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_thor_loki_get_help.mp4?v=1798035198",
+"poster": "assets/posters/mov2_thor_loki_get_help.jpg?v=1798035198",
+"inthumb": "assets/posters/gin_movie_thor_loki_get_help.jpg?v=1798035198",
+"placeholder": false,
+"inset": true
+},
+{
 "id": "m100_sB_moderntimes1",
 "title": "Modern Times, Solo",
 "set": "movie",
@@ -579,6 +612,17 @@ window.GALLERY = [
 "ours": "assets/clips/mov2_m100_sA16_jurassicpark.mp4?v=1797881410",
 "poster": "assets/posters/mov2_m100_sA16_jurassicpark.jpg?v=1797881410",
 "inthumb": "assets/posters/gin_movie_m100_sA16_jurassicpark.jpg?v=1795511665",
+"placeholder": false,
+"inset": true
+},
+{
+"id": "tbbt_stairs_lobby",
+"title": "The Big Bang Theory",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_tbbt_stairs_lobby.mp4?v=1798035198",
+"poster": "assets/posters/mov2_tbbt_stairs_lobby.jpg?v=1798035198",
+"inthumb": "assets/posters/gin_movie_tbbt_stairs_lobby.jpg?v=1798035198",
 "placeholder": false,
 "inset": true
 },
@@ -983,8 +1027,8 @@ window.GALLERY = [
 "title": "3 Idiots, Aal Izz Well",
 "set": "movie",
 "setLabel": "Movies",
-"ours": "assets/clips/mov2_idiots_allizwell.mp4?v=1797965900",
-"poster": "assets/posters/mov2_idiots_allizwell.jpg?v=1797965900",
+"ours": "assets/clips/mov2_idiots_allizwell.mp4?v=1798035198",
+"poster": "assets/posters/mov2_idiots_allizwell.jpg?v=1798035198",
 "inthumb": "assets/posters/gin_movie_idiots_allizwell.jpg?v=1797965900",
 "placeholder": false,
 "inset": true
@@ -994,8 +1038,8 @@ window.GALLERY = [
 "title": "3 Idiots, Zoobi Doobi",
 "set": "movie",
 "setLabel": "Movies",
-"ours": "assets/clips/mov2_idiots_zoobi_wedding.mp4?v=1797965900",
-"poster": "assets/posters/mov2_idiots_zoobi_wedding.jpg?v=1797965900",
+"ours": "assets/clips/mov2_idiots_zoobi_wedding.mp4?v=1798035198",
+"poster": "assets/posters/mov2_idiots_zoobi_wedding.jpg?v=1798035198",
 "inthumb": "assets/posters/gin_movie_idiots_zoobi_wedding.jpg?v=1797965900",
 "placeholder": false,
 "inset": true
@@ -1071,8 +1115,8 @@ window.GALLERY = [
 "title": "Gladiator",
 "set": "movie",
 "setLabel": "Movies",
-"ours": "assets/clips/mov2_gladiator_arena_walk.mp4?v=1797965900",
-"poster": "assets/posters/mov2_gladiator_arena_walk.jpg?v=1797965900",
+"ours": "assets/clips/mov2_gladiator_arena_walk.mp4?v=1798035198",
+"poster": "assets/posters/mov2_gladiator_arena_walk.jpg?v=1798035198",
 "inthumb": "assets/posters/gin_movie_gladiator_arena_walk.jpg?v=1797965900",
 "placeholder": false,
 "inset": true
@@ -1093,8 +1137,8 @@ window.GALLERY = [
 "title": "The Matrix",
 "set": "movie",
 "setLabel": "Movies",
-"ours": "assets/clips/mov2_matrix_lobby_walk.mp4?v=1797965900",
-"poster": "assets/posters/mov2_matrix_lobby_walk.jpg?v=1797965900",
+"ours": "assets/clips/mov2_matrix_lobby_walk.mp4?v=1798035198",
+"poster": "assets/posters/mov2_matrix_lobby_walk.jpg?v=1798035198",
 "inthumb": "assets/posters/gin_movie_matrix_lobby_walk.jpg?v=1797965900",
 "placeholder": false,
 "inset": true
