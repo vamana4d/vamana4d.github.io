@@ -1210,6 +1210,28 @@ window.GALLERY = [
 "inset": true
 },
 {
+"id": "office_lipdub_kelly",
+"title": "The Office",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_office_lipdub_kelly.mp4?v=1798047032",
+"poster": "assets/posters/mov2_office_lipdub_kelly.jpg?v=1798047032",
+"inthumb": "assets/posters/gin_movie_office_lipdub_kelly.jpg?v=1798047032",
+"placeholder": false,
+"inset": true
+},
+{
+"id": "pet_dog22_lulu_gate_v2",
+"title": "Dog, Lulu",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_pet_dog22_lulu_gate_v2.mp4?v=1798047032",
+"poster": "assets/posters/mov2_pet_dog22_lulu_gate_v2.jpg?v=1798047032",
+"inthumb": "assets/posters/gin_movie_pet_dog22_lulu_gate_v2.jpg?v=1798047032",
+"placeholder": false,
+"inset": true
+},
+{
 "id": "new04_18527488938",
 "title": "Motorcycle ride",
 "set": "e4d",
