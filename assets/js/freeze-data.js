@@ -81,7 +81,7 @@ window.FREEZE = {
 "mov2_83_playfreeze": [[2.546, 5.353]],
 "mov2_84_playfreeze": [[2.546, 5.353]],
 "mov2_85_playfreeze": [[2.543, 4.652]],
-"mov2_88_playfreeze": [[5.419, 7.53]],
+"mov2_88_playfreeze": [[1.741, 3.874], [6.093, 8.226]],
 "mov2_89_playfreeze": [[2.543, 4.652]],
 "hero_pf_moderntimes": [[2.543, 4.652], [6.543, 8.652]],
 "mov2_m100_sB_moderntimes1": [[2.543, 7.304], [9.196, 11.304]],

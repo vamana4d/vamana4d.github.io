@@ -598,8 +598,8 @@ window.GALLERY = [
 "title": "Grease",
 "set": "movie",
 "setLabel": "Movies",
-"ours": "assets/clips/mov2_88_playfreeze.mp4?v=1797881410",
-"poster": "assets/posters/mov2_88_playfreeze.jpg?v=1797881410",
+"ours": "assets/clips/mov2_88_playfreeze.mp4?v=1798000759",
+"poster": "assets/posters/mov2_88_playfreeze.jpg?v=1798000759",
 "inthumb": "assets/posters/gin_movie_88_playfreeze.jpg?v=1795511643",
 "placeholder": false,
 "inset": true
