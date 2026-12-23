@@ -1155,6 +1155,17 @@ window.GALLERY = [
 "inset": true
 },
 {
+"id": "rrr_naatu_old3",
+"title": "RRR, Hook Step",
+"set": "movie",
+"setLabel": "Movies",
+"ours": "assets/clips/mov2_rrr_naatu_old3.mp4?v=1798001734",
+"poster": "assets/posters/mov2_rrr_naatu_old3.jpg?v=1798001734",
+"inthumb": "assets/posters/gin_movie_rrr_naatu_old3.jpg?v=1798001734",
+"placeholder": false,
+"inset": true
+},
+{
 "id": "new04_18527488938",
 "title": "Motorcycle ride",
 "set": "e4d",
