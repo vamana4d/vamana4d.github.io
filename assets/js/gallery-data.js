@@ -671,17 +671,6 @@ window.GALLERY = [
 "inset": true
 },
 {
-"id": "75_spiral",
-"title": "Beauty and the Beast, Belle",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_75_spiral.mp4?v=1797881410",
-"poster": "assets/posters/mov2_75_spiral.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_75_spiral.jpg?v=1795511639",
-"placeholder": false,
-"inset": true
-},
-{
 "id": "109_playfreeze",
 "title": "Rocky, Street",
 "set": "movie",
