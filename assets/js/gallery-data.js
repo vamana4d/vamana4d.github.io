@@ -1368,8 +1368,8 @@ window.GALLERY = [
 "title": "Goats",
 "set": "e4d",
 "setLabel": "Everyday4D",
-"ours": "assets/clips/gal2_e4d_old35_12420488225.mp4?v=e4dfix1223",
-"poster": "assets/posters/gal2_e4d_old35_12420488225.jpg?v=e4dfix1223",
+"ours": "assets/clips/gal2_e4d_old35_12420488225.mp4?v=px1224",
+"poster": "assets/posters/gal2_e4d_old35_12420488225.jpg?v=px1224",
 "inthumb": "assets/posters/gin_e4d_old35_12420488225.jpg?v=1795511621",
 "placeholder": false,
 "inset": true
