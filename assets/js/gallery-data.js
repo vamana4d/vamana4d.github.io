@@ -704,17 +704,6 @@ window.GALLERY = [
 "inset": true
 },
 {
-"id": "33_playfreeze",
-"title": "The Shining",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_33_playfreeze.mp4?v=1797881410",
-"poster": "assets/posters/mov2_33_playfreeze.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_33_playfreeze.jpg?v=1795511639",
-"placeholder": false,
-"inset": true
-},
-{
 "id": "15_playfreeze",
 "title": "Camel",
 "set": "movie",

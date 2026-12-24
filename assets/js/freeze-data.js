@@ -73,7 +73,6 @@ window.FREEZE = {
 "mov2_15_playfreeze": [[2.546, 7.312]],
 "mov2_22_playfreeze": [[1.763, 8.661], [10.772, 12.883]],
 "mov2_32_spiral": [[2.546, 4.657]],
-"mov2_33_playfreeze": [[2.546, 7.312]],
 "mov2_78_playfreeze": [[3.217, 5.65]],
 "mov2_79_playfreeze": [[3.721, 5.832]],
 "mov2_80_playfreeze": [[2.546, 4.657]],
