@@ -1,5 +1,16 @@
 window.GALLERY = [
 {
+"id": "vamana_temple",
+"title": "Vamana, Temple",
+"set": "wild",
+"setLabel": "In the wild",
+"ours": "assets/clips/gal2_noniconic_vamana_temple.mp4?v=1798123371",
+"poster": "assets/posters/gal2_noniconic_vamana_temple.jpg?v=1798123371",
+"inthumb": "assets/posters/gin_noniconic_vamana_temple.jpg?v=1798123371",
+"placeholder": false,
+"inset": true
+},
+{
 "id": "ni_34_spiral",
 "title": "Renegade",
 "set": "wild",
