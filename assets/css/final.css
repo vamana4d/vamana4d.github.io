@@ -459,4 +459,4 @@ html { zoom: 0.9; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke='%23ff4a3d' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M66 7C36 1 8 16 6 48c-2 32 20 46 47 45 28-1 43-19 41-47C92 20 70 6 40 10'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 @media (max-width: 900px) { .cine { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 22px; } .cine-glow img { width: 116%; height: 60%; } }
 @media (max-width: 640px) { .cine-sheet { grid-template-columns: repeat(7, minmax(0, 1fr)); } .cine-title { font-size: 21px; } }
-@media (hover: none) { .cine-sheet span { display: none; } }
+@media (hover: none), (max-width: 640px) { .cine-sheet span { display: none; } }
