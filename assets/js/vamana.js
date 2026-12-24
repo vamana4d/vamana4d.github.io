@@ -226,6 +226,17 @@
     apply(false);
   });
 
+  /* Movies: previous / next film, and the left / right arrow keys on the film strips. */
+  $$('[data-cine]').forEach((c) => {
+    const fr = $$('[data-set]', c), sheet = $('.cine-sheet', c);
+    const go = (d) => { const b = fr[(fr.findIndex(x => x.getAttribute('aria-pressed') === 'true') + d + fr.length) % fr.length]; b.click(); return b; };
+    $('[data-prev]', c).addEventListener('click', () => go(-1));
+    $('[data-next]', c).addEventListener('click', () => go(1));
+    // phone: the strips are below the screen, so bring the screen back when a film is picked
+    sheet.addEventListener('click', () => { const sc = $('.cine-screen', c); if (sc.getBoundingClientRect().top < 56) sc.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); });
+    sheet.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(d).focus(); } });
+  });
+
   /* Horizontal scrollers: [data-scroller] with [data-prev] / [data-next] and a [data-track]. */
   $$('[data-scroller]').forEach((s) => {
     const tr = $('[data-track]', s); if (!tr) return;
@@ -239,14 +250,12 @@
     const ex = (root.dataset.exclude || '').split(',').filter(Boolean);
     const items = (window.GALLERY || []).filter(it => !ex.includes(it.set));
     const grid = $('[data-grid]', root), count = $('[data-count]', root), chips = $$('[data-filter]', root);
-    const more = $('[data-more]', root);
-    const pageSize = Number(root.dataset.page || 24);
-    let filter = (Array.from(chips).find(c => c.getAttribute('aria-pressed') === 'true') || { dataset: { filter: 'all' } }).dataset.filter, shown = pageSize;
+    let filter = (Array.from(chips).find(c => c.getAttribute('aria-pressed') === 'true') || { dataset: { filter: 'all' } }).dataset.filter;
     const list = () => items.filter(it => filter === 'all' || it.set === filter || (it.tags || []).includes(filter));
     const render = () => {
       const L = list();
       grid.innerHTML = '';
-      L.slice(0, shown).forEach((it, i) => {
+      L.forEach((it, i) => {
         const b = document.createElement('button');
         b.className = 'g-item'; b.type = 'button'; b.dataset.index = String(i);
         b.style.setProperty('--i', String(i % 14));
@@ -261,13 +270,11 @@
         b.addEventListener('click', () => openBox(L, i, grid));
       });
       if (count) count.textContent = `${L.length} clip${L.length === 1 ? '' : 's'}`;
-      if (more) more.hidden = shown >= L.length;
     };
     chips.forEach(c => c.addEventListener('click', () => {
-      filter = c.dataset.filter; shown = pageSize;
+      filter = c.dataset.filter;
       chips.forEach(x => x.setAttribute('aria-pressed', String(x === c))); render();
     }));
-    more && more.addEventListener('click', () => { shown = Infinity; render(); });
     render();
   }
   $$('[data-gallery]').forEach(gallery);
