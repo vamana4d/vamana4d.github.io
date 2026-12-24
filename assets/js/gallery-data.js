@@ -781,17 +781,6 @@ window.GALLERY = [
 "inset": true
 },
 {
-"id": "74_spiral",
-"title": "Ghostbusters",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_74_spiral.mp4?v=1797881410",
-"poster": "assets/posters/mov2_74_spiral.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_74_spiral.jpg?v=1795511638",
-"placeholder": false,
-"inset": true
-},
-{
 "id": "m100_sA34_ironman",
 "title": "Iron Man",
 "set": "movie",
@@ -799,17 +788,6 @@ window.GALLERY = [
 "ours": "assets/clips/mov2_m100_sA34_ironman.mp4?v=1797881410",
 "poster": "assets/posters/mov2_m100_sA34_ironman.jpg?v=1797881410",
 "inthumb": "assets/posters/gin_movie_m100_sA34_ironman.jpg?v=1795511666",
-"placeholder": false,
-"inset": true
-},
-{
-"id": "81_spiral",
-"title": "Flashdance",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_81_spiral.mp4?v=1797881410",
-"poster": "assets/posters/mov2_81_spiral.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_81_spiral.jpg?v=1795511641",
 "placeholder": false,
 "inset": true
 },
