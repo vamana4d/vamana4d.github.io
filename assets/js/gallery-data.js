@@ -671,17 +671,6 @@ window.GALLERY = [
 "inset": true
 },
 {
-"id": "109_playfreeze",
-"title": "Rocky, Street",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_109_playfreeze.mp4?v=1798102142",
-"poster": "assets/posters/mov2_109_playfreeze.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_109_playfreeze.jpg?v=1795511647",
-"placeholder": false,
-"inset": true
-},
-{
 "id": "m100_sC_asm01",
 "title": "The Amazing Spider-Man",
 "set": "movie",
@@ -869,17 +858,6 @@ window.GALLERY = [
 "inset": true
 },
 {
-"id": "104_spiral",
-"title": "Skyfall",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_104_spiral.mp4?v=1797881410",
-"poster": "assets/posters/mov2_104_spiral.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_104_spiral.jpg?v=1795511645",
-"placeholder": false,
-"inset": true
-},
-{
 "id": "m100_sB_moderntimes2",
 "title": "Modern Times, Duo",
 "set": "movie",
@@ -887,28 +865,6 @@ window.GALLERY = [
 "ours": "assets/clips/mov2_m100_sB_moderntimes2.mp4?v=1797881410",
 "poster": "assets/posters/mov2_m100_sB_moderntimes2.jpg?v=1797881410",
 "inthumb": "assets/posters/gin_movie_m100_sB_moderntimes2.jpg?v=1795511668",
-"placeholder": false,
-"inset": true
-},
-{
-"id": "106_spiral",
-"title": "Avatar",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_106_spiral.mp4?v=1797881410",
-"poster": "assets/posters/mov2_106_spiral.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_106_spiral.jpg?v=1795511646",
-"placeholder": false,
-"inset": true
-},
-{
-"id": "95_spiral",
-"title": "Singin’ in the Rain, Street",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_95_spiral.mp4?v=1797881410",
-"poster": "assets/posters/mov2_95_spiral.jpg?v=1797881410",
-"inthumb": "assets/posters/gin_movie_95_spiral.jpg?v=1795511645",
 "placeholder": false,
 "inset": true
 },
@@ -975,17 +931,6 @@ window.GALLERY = [
 "ours": "assets/clips/mov2_ni_69_playfreeze.mp4?v=1797881410",
 "poster": "assets/posters/mov2_ni_69_playfreeze.jpg?v=1797881410",
 "inthumb": "assets/posters/gin_noniconic_69_playfreeze.jpg?v=1795511663",
-"placeholder": false,
-"inset": true
-},
-{
-"id": "idiots_allizwell",
-"title": "3 Idiots, Aal Izz Well",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_idiots_allizwell.mp4?v=1798035198",
-"poster": "assets/posters/mov2_idiots_allizwell.jpg?v=1798035198",
-"inthumb": "assets/posters/gin_movie_idiots_allizwell.jpg?v=1797965900",
 "placeholder": false,
 "inset": true
 },
