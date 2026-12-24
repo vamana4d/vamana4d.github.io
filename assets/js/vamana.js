@@ -177,9 +177,9 @@
             v.addEventListener('loadeddata', () => v.classList.remove('is-loading'), { once: true });
             setTimeout(() => v.classList.remove('is-loading'), 1500);  // never stay dim
             // a new src stops playback and the visibility observer will not fire again, so restart unsynced autoplay videos here
-            if (!v.closest('[data-sync]') && v.dataset.autoplay !== 'off' && !v.dataset.userPaused && !reduceMotion)
-              v.addEventListener('loadeddata', () => v.play().catch(() => {}), { once: true });
+            // (play at once: with preload="none" the new src does not load until play is called)
             v.src = src;
+            if (!v.closest('[data-sync]') && v.dataset.autoplay !== 'off' && !v.dataset.userPaused && !reduceMotion) v.play().catch(() => {});
           }
         }
         if (v.dataset.posterPattern) v.poster = fill(v.dataset.posterPattern);
