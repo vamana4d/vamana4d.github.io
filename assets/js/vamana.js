@@ -18,6 +18,9 @@
   const watch = (v) => { if (!v.controls) { v.muted = true; v.loop = true; } v.playsInline = true; vis.observe(v); };  // videos with native controls (explainer) keep their sound
   $$('video').forEach(watch);
 
+  // a slider follows its video again as soon as the pointer lets go (focus alone must not stop it)
+  const held = (el) => { if (el._held == null) { el._held = false; el.addEventListener('pointerdown', () => { el._held = true; }); ['pointerup', 'pointercancel'].forEach(e => addEventListener(e, () => { el._held = false; })); } return el._held; };
+
   /* Synced group: every <video> inside [data-sync] follows the first. */
   function syncGroup(g) {
     const vids = () => $$('video', g);
@@ -91,7 +94,7 @@
       const l = lead();
       if (l && l.duration) {
         for (const v of vids()) if (v !== l && Math.abs(v.currentTime - l.currentTime) > 0.06) v.currentTime = l.currentTime;
-        if (bar && document.activeElement !== bar) bar.value = String(Math.round((l.currentTime / l.duration) * 1000));
+        if (bar && !held(bar)) bar.value = String(Math.round((l.currentTime / l.duration) * 1000));
         if (bar) bar.style.setProperty('--p', (bar.value / 10) + '%');
         if (fc) { const f = fps(), n = Math.max(1, Math.round(l.duration * f)); fc.textContent = `Frame ${Math.min(n, Math.floor(l.currentTime * f + 1e-3) + 1)} / ${n}`; }
       }
@@ -302,7 +305,7 @@
     const toggle = () => { const on = pb.getAttribute('aria-pressed') !== 'true'; pb.setAttribute('aria-pressed', String(on)); pb.setAttribute('aria-label', on ? 'Pause' : 'Play'); vids().forEach(v => on ? v.play().catch(() => {}) : v.pause()); };
     pb.onclick = toggle;
     sc.addEventListener('input', () => { const l = vids()[1]; if (l.duration) vids().forEach(v => { v.currentTime = sc.value / 1000 * l.duration; }); });
-    const lbTick = () => { if (box.open) { const [a, b] = vids(); if (b.duration) { if (document.activeElement !== sc) sc.value = String(Math.round(b.currentTime / b.duration * 1000)); sc.style.setProperty('--p', (sc.value / 10) + '%'); if (!a.parentElement.hidden && Math.abs(a.currentTime - b.currentTime) > .06) a.currentTime = b.currentTime; } requestAnimationFrame(lbTick); } };
+    const lbTick = () => { if (box.open) { const [a, b] = vids(); if (b.duration) { if (!held(sc)) sc.value = String(Math.round(b.currentTime / b.duration * 1000)); sc.style.setProperty('--p', (sc.value / 10) + '%'); if (!a.parentElement.hidden && Math.abs(a.currentTime - b.currentTime) > .06) a.currentTime = b.currentTime; } requestAnimationFrame(lbTick); } };
     box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(boxI - 1); if (e.key === 'ArrowRight') show(boxI + 1); if (e.key === ' ' && e.target.tagName !== 'BUTTON') { toggle(); e.preventDefault(); } });
     box._tick = lbTick;
     box.addEventListener('close', () => { $$('video', box).forEach(v => v.pause()); lastFocus && lastFocus.focus(); });

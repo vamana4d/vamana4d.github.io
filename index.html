@@ -6,7 +6,7 @@
 <title>VAMANA4D: Compact 4D Gaussian Splatting from Casual Videos</title>
 <meta name="description" content="VAMANA4D: Compact 4D Gaussian Splatting from Casual Videos. Project page with video results.">
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/final.css?v=btn3">
+<link rel="stylesheet" href="assets/css/final.css?v=btn4">
 <link rel="stylesheet" href="assets/css/motion.css">
 <link rel="stylesheet" href="assets/css/lab.css">
 </head>
@@ -52,7 +52,7 @@
 <section class="sec" id="intro" aria-labelledby="h-intro">
   <div class="wrap">
     <h2 id="h-intro">Intro video</h2>
-    <div class="block explainer"><video controls preload="none" data-autoplay="off" width="1920" height="1080" poster="assets/posters/intro.jpg?v=1798094664" src="assets/clips/intro.mp4?v=1798094664"></video></div>
+    <div class="block explainer"><video controls preload="none" data-autoplay="off" width="1920" height="1080" poster="assets/posters/intro.jpg?v=1798094664" src="assets/clips/intro.mp4?v=1798100831"></video></div>
     <p class="audio-hint"><svg aria-hidden="true"><use href="#i-sound"/></svg><span>Sound on. Music: “Vanguard” by <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span></p>
   </div>
 </section>
@@ -68,7 +68,7 @@
 <section class="sec" id="explainer" aria-labelledby="h-exp">
   <div class="wrap">
     <h2 id="h-exp">Explainer video</h2>
-    <div class="block explainer"><video controls preload="none" data-autoplay="off" width="1920" height="1080" poster="assets/posters/explainer_4min.jpg?v=1795500192" src="assets/clips/explainer_4min.mp4?v=1795508546"></video></div>
+    <div class="block explainer"><video controls preload="none" data-autoplay="off" width="1920" height="1080" poster="assets/posters/explainer_4min.jpg?v=1795500192" src="assets/clips/explainer_4min.mp4?v=1798100831"></video></div>
     <p class="audio-hint"><svg aria-hidden="true"><use href="#i-sound"/></svg>Sound on: the video is narrated.</p>
   </div>
 </section>
@@ -108,7 +108,7 @@
 
     <h3>Stop time, pick a move</h3>
     <p class="lede">The clip stops at a moment. Choose how the camera moves, and the frozen moment plays from that path at once.</p>
-    <div class="block pick" data-pick='{"stops": [56, 80, 105], "fps": 47.952047952047955, "pre": "assets/clips/pick_jp_m", "moves": ["orbit", "dolly", "crane", "slide", "spiral"], "n": 256, "v": "1797881006", "k": 2}'><div class="pick-stage"><video width="720" height="720" class="pick-base" data-src="assets/clips/pick_jp_base.mp4?v=1797881006" poster="assets/posters/pick_jp_base.jpg?v=1797881006" data-autoplay="off" preload="none"></video><span class="pick-chip" aria-hidden="true">Time stopped</span></div><div class="pick-bar" aria-hidden="true"><span class="pick-head"></span></div><div class="pick-moves" role="group" aria-label="Camera move"><button type="button" data-move="orbit" disabled>Orbit</button><button type="button" data-move="dolly" disabled>Dolly in</button><button type="button" data-move="crane" disabled>Crane</button><button type="button" data-move="slide" disabled>Slide</button><button type="button" data-move="spiral" disabled>Spiral</button></div><div class="pick-row"><span class="pick-status" aria-live="polite">Plays to the first stop.</span><button type="button" class="pick-go" data-go>Continue</button></div><p class="cap">Every move is a new render of the same compact 4D scene, so it starts at once and can be changed at any time. Video re-shooting models must generate a new video for each camera path.</p><p class="credit">Source: Jurassic Park (1993).</p></div>
+    <div class="block pick" data-pick='{"stops": [56, 80, 105], "fps": 47.952047952047955, "pre": "assets/clips/pick_jp_m", "moves": ["orbit", "dolly", "crane", "slide", "spiral"], "n": 256, "v": "seek1", "k": 2}'><div class="pick-stage"><video width="720" height="720" class="pick-base" data-src="assets/clips/pick_jp_base.mp4?v=seek1" poster="assets/posters/pick_jp_base.jpg?v=1797881006" data-autoplay="off" preload="none"></video><span class="pick-chip" aria-hidden="true">Time stopped</span></div><div class="ctl pick-ctl"><button type="button" class="ctl-btn" data-pick-play aria-pressed="true" aria-label="Pause"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button><div class="pick-bar"><input class="ctl-scrub" type="range" min="0" max="255" value="0" data-pick-seek aria-label="Seek in the clip"></div></div><div class="pick-moves" role="group" aria-label="Camera move"><button type="button" data-move="orbit" disabled>Orbit</button><button type="button" data-move="dolly" disabled>Dolly in</button><button type="button" data-move="crane" disabled>Crane</button><button type="button" data-move="slide" disabled>Slide</button><button type="button" data-move="spiral" disabled>Spiral</button></div><label class="ctl pick-cam" hidden><span>Camera</span><input class="ctl-scrub" type="range" min="0" max="239" value="0" data-pick-cam aria-label="Move the camera along its path"></label><div class="pick-row"><span class="pick-status" aria-live="polite">Plays to the first stop.</span><button type="button" class="pick-go" data-go>Continue</button></div><p class="cap">Every move is a new render of the same compact 4D scene, so it starts at once and can be changed at any time. Video re-shooting models must generate a new video for each camera path.</p><p class="credit">Source: Jurassic Park (1993).</p></div>
   </div>
 </section>
 
@@ -147,15 +147,16 @@
 
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 <footer class="foot"><div class="wrap">Film clip sources are named under each clip. All movie clips are used for research purposes only.</div></footer>
-<script src="assets/js/gallery-data.js?v=1798100475"></script>
+<script src="assets/js/gallery-data.js?v=1798100831"></script>
 <script src="assets/js/lab-data.js"></script>
 <script src="assets/js/campath-data.js"></script>
-<script src="assets/js/vamana.js"></script>
+<script src="assets/js/vamana.js?v=drag1"></script>
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/lab.js"></script>
 <script src="assets/js/hero.js"></script>
 <script src="assets/js/ring.js?v=gap1"></script>
-<script src="assets/js/pick.js"></script>
+<script src="assets/js/pick.js?v=seek1"></script>
+<script src="assets/js/player.js?v=1"></script>
 <script src="assets/js/freeze-data.js?v=1798100466"></script>
 <script src="assets/js/freeze.js?v=fz2"></script>
 </body>
