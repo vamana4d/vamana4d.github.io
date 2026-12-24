@@ -1155,17 +1155,6 @@ window.GALLERY = [
 "inset": true
 },
 {
-"id": "rrr_naatu_duo_freeze",
-"title": "RRR, Freeze",
-"set": "movie",
-"setLabel": "Movies",
-"ours": "assets/clips/mov2_rrr_naatu_duo_freeze.mp4?v=1797966532",
-"poster": "assets/posters/mov2_rrr_naatu_duo_freeze.jpg?v=1797966532",
-"inthumb": "assets/posters/gin_movie_rrr_naatu_duo_freeze.jpg?v=1797966532",
-"placeholder": false,
-"inset": true
-},
-{
 "id": "newer_wss_america",
 "title": "West Side Story",
 "set": "movie",
