@@ -460,3 +460,4 @@ html { zoom: 0.9; }
 @media (max-width: 900px) { .cine { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 22px; } .cine-glow img { width: 116%; height: 60%; } }
 @media (max-width: 640px) { .cine-sheet { grid-template-columns: repeat(7, minmax(0, 1fr)); } .cine-title { font-size: 21px; } }
 @media (hover: none), (max-width: 640px) { .cine-sheet span { display: none; } }
+@media (max-width: 480px) { .hero-links { gap: 8px; } .hero-links .btn-ghost { font-size: 16px; padding: 11px 16px; gap: 7px; } .hero-links .btn-ghost svg { width: 17px; height: 17px; } }

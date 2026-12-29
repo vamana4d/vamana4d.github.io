@@ -273,3 +273,4 @@ button.drow { cursor: pointer; } button.drow:hover { background: var(--band); }
 .dh-links { gap: 16px; }
 .dh-links .btn-soft { font-size: 18px; font-weight: 500; padding: 12px 28px; gap: 10px; }
 .dh-links .btn-soft svg { width: 19px; height: 19px; }
+@media (max-width: 480px) { .dh-links { gap: 8px; } .dh-links .btn-soft { font-size: 15px; padding: 11px 14px; gap: 7px; } .dh-links .btn-soft svg { width: 16px; height: 16px; } }
